@@ -79,6 +79,8 @@ const nextConfig: NextConfig = {
       },
       { source: "/service/:slug*", destination: "/services", permanent: true },
       { source: "/contact", destination: "/book", permanent: true },
+      // Old Jobber contact pages (e.g. /contact-8) still get visits.
+      { source: "/:page(contact-[^/]+)", destination: "/book", permanent: true },
     ];
   },
 };
