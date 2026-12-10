@@ -2,132 +2,37 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef } from "react";
 import { NAV_ITEMS, isActive } from "./navItems";
 
 export default function NavLinks() {
   const pathname = usePathname();
 
-  const navRef = useRef<HTMLDivElement>(null);
-  const indicatorRef = useRef<HTMLSpanElement>(null);
-
-  const HOVER_IN_DELAY = 70;
-  const SNAP_BACK_DELAY = 180;
-
-  const hoverInTimeoutRef = useRef<number | null>(null);
-  const snapBackTimeoutRef = useRef<number | null>(null);
-
-  const activeIndex = useMemo(() => {
-    return NAV_ITEMS.findIndex((item) => isActive(pathname, item));
-  }, [pathname]);
-
-  const clearHoverIn = () => {
-    if (hoverInTimeoutRef.current !== null) {
-      window.clearTimeout(hoverInTimeoutRef.current);
-      hoverInTimeoutRef.current = null;
-    }
-  };
-
-  const clearSnapBack = () => {
-    if (snapBackTimeoutRef.current !== null) {
-      window.clearTimeout(snapBackTimeoutRef.current);
-      snapBackTimeoutRef.current = null;
-    }
-  };
-
-  const clearAllTimers = () => {
-    clearHoverIn();
-    clearSnapBack();
-  };
-
-  const moveIndicator = (index: number) => {
-    const nav = navRef.current;
-    const indicator = indicatorRef.current;
-    if (!nav || !indicator) return;
-
-    if (index === -1) {
-      indicator.style.width = "0px";
-      indicator.style.opacity = "0";
-      return;
-    }
-
-    const linkEl = nav.children[index] as HTMLElement | undefined;
-    if (!linkEl) return;
-
-    indicator.style.opacity = "1";
-    indicator.style.width = `${linkEl.offsetWidth}px`;
-    indicator.style.transform = `translateX(${linkEl.offsetLeft}px)`;
-  };
-
-  const scheduleHoverIn = (index: number) => {
-    clearSnapBack();
-    clearHoverIn();
-
-    hoverInTimeoutRef.current = window.setTimeout(() => {
-      moveIndicator(index);
-      hoverInTimeoutRef.current = null;
-    }, HOVER_IN_DELAY);
-  };
-
-  const scheduleSnapBack = () => {
-    clearSnapBack();
-    clearHoverIn();
-
-    snapBackTimeoutRef.current = window.setTimeout(() => {
-      moveIndicator(activeIndex);
-      snapBackTimeoutRef.current = null;
-    }, SNAP_BACK_DELAY);
-  };
-
-  useEffect(() => {
-    requestAnimationFrame(() => moveIndicator(activeIndex));
-  }, [activeIndex]);
-
-  useEffect(() => {
-    const onResize = () => moveIndicator(activeIndex);
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [activeIndex]);
-
-  useEffect(() => {
-    return () => clearAllTimers();
-  }, []);
-
   return (
-    <nav className="relative hidden md:flex">
-      <div
-        ref={navRef}
-        className="flex items-center gap-6 lg:gap-10 whitespace-nowrap mt-2"
-        onMouseEnter={clearAllTimers}
-        onMouseLeave={scheduleSnapBack}
-      >
-        {NAV_ITEMS.map((item, index) => {
-          const active = isActive(pathname, item);
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onMouseEnter={() => scheduleHoverIn(index)}
-              onMouseLeave={clearHoverIn}
-              className={`pb-3 text-[13px] lg:text-sm font-medium transition-colors ${
-                item.desktopFromLg ? "hidden lg:inline-block" : ""
-              } ${
-                active
-                  ? "text-brand-gold"
-                  : "text-brand-cream hover:text-brand-gold"
-              }`}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
-      </div>
-
-      <span
-        ref={indicatorRef}
-        className="absolute bottom-5 h-0.5 bg-brand-gold transition-[width,transform,opacity] duration-300 ease-out"
-      />
+    <nav
+      aria-label="Main"
+      className="hidden items-center gap-6 whitespace-nowrap md:flex lg:gap-9"
+    >
+      {NAV_ITEMS.map((item) => {
+        const active = isActive(pathname, item);
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            className={[
+              "relative py-2 text-sm font-medium transition-colors",
+              // Underline marks the current page; it fades in on hover too.
+              "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand-gold after:transition-opacity",
+              item.desktopFromLg ? "hidden lg:inline-block" : "",
+              active
+                ? "text-brand-cream after:opacity-100"
+                : "text-brand-cream/75 after:opacity-0 hover:text-brand-cream hover:after:opacity-40",
+            ].join(" ")}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

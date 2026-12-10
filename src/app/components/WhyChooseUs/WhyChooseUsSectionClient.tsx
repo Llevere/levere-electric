@@ -1,29 +1,31 @@
 import SkeletonImage from "@/components/SkeletonImage";
 import { LICENCE_LABEL } from "@/lib/site";
 
-const FEATURES = [
+const FEATURES: readonly { title: string; desc: string; figure?: string }[] = [
   {
-    title: `ESA Licensed (${LICENCE_LABEL})`,
+    title: "ESA licensed",
+    figure: LICENCE_LABEL,
     desc: "Fully certified to perform residential electrical work in Ontario.",
   },
   {
-    title: "Fully Insured",
-    desc: "Up to $2M liability coverage for complete peace of mind.",
+    title: "Fully insured",
+    figure: "Up to $2M",
+    desc: "Liability coverage for the work we do in your home.",
   },
   {
-    title: "5-Star Google Rated",
+    title: "5-star Google rated",
     desc: "Trusted by homeowners throughout London, St. Thomas, Dorchester & Komoka.",
   },
   {
-    title: "Transparent Pricing",
+    title: "Transparent pricing",
     desc: "Upfront quotes with no hidden fees or surprises.",
   },
   {
-    title: "Professional, Clean Work",
-    desc: "Respectful of your home—clean installs, labelled panels, and the right materials.",
+    title: "Professional, clean work",
+    desc: "Respectful of your home: clean installs, labelled panels, and the right materials.",
   },
   {
-    title: "Fast Local Service",
+    title: "Fast local service",
     desc: "Based in London with quick response times to surrounding communities.",
   },
 ];
@@ -34,63 +36,60 @@ export default function WhyChooseUsSectionClient({
   imageSrc: string;
 }) {
   return (
-    <section className="w-full bg-brand-navy">
-      <div className="mx-auto grid w-full max-w-screen-2xl grid-cols-1 gap-10 px-6 py-16 md:grid-cols-2 md:gap-12">
-        {/* Left */}
-        <div className="flex flex-col justify-center">
-          <h2 className="text-3xl font-extrabold tracking-tight text-brand-gold sm:text-4xl">
-            Why Choose Levere Electric
+    <section
+      aria-labelledby="why-heading"
+      className="border-t border-brand-cream/10"
+    >
+      <div className="shell section-y grid gap-10 lg:grid-cols-12 lg:gap-16">
+        {/* The photo is the proof: a panel Brandon wired and labelled. */}
+        <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl border border-brand-cream/10 bg-brand-navy-2 lg:col-span-5 lg:aspect-auto lg:min-h-136">
+          <SkeletonImage
+            src={imageSrc}
+            alt="New electrical panel with neatly dressed cable, installed and labelled by Levere Electric"
+            fill
+            quality={75}
+            sizes="(min-width: 1440px) 540px, (min-width: 1024px) 40vw, calc(100vw - 48px)"
+            className="object-cover"
+          />
+        </div>
+
+        <div className="lg:col-span-7">
+          <h2 id="why-heading" className="h-section">
+            Why choose Levere Electric
           </h2>
-          <p className="mt-2 max-w-xl text-sm text-brand-cream/80">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-brand-cream/75">
             Professional, reliable, and fully licensed electrical work you can
             trust.
           </p>
 
-          <ul className="mt-8 space-y-5">
-            {FEATURES.map((f) => (
-              <li key={f.title} className="flex gap-4">
-                <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-cream/10">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-4 w-4 text-brand-cream"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                </div>
-
+          <ol className="mt-8 grid border-t border-brand-cream/10 sm:grid-cols-2 sm:gap-x-10">
+            {FEATURES.map((f, i) => (
+              <li
+                key={f.title}
+                className="flex gap-4 border-b border-brand-cream/10 py-5"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pt-1 text-sm tabular-nums text-brand-cream/55"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <div>
-                  <div className="text-xl font-medium text-brand-cream">
+                  <h3 className="text-lg font-medium text-brand-cream">
                     {f.title}
-                  </div>
-                  <div className="mt-1 text-sm text-brand-cream/70">
+                  </h3>
+                  {f.figure && (
+                    <p className="mt-1 text-lg font-medium tabular-nums text-brand-gold">
+                      {f.figure}
+                    </p>
+                  )}
+                  <p className="mt-1 text-sm leading-relaxed text-brand-cream/75">
                     {f.desc}
-                  </div>
+                  </p>
                 </div>
               </li>
             ))}
-          </ul>
-        </div>
-
-        {/* Right */}
-        <div className="relative">
-          <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border border-brand-cream/10 bg-brand-navy/50 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
-            <SkeletonImage
-              src={imageSrc}
-              alt="Electrical panel installation"
-              fill
-              quality={75}
-              // Half of the 2xl container minus its padding and the column gap
-              // on desktop; the viewport minus the section padding below that.
-              sizes="(min-width: 1536px) 720px, (min-width: 768px) calc(50vw - 48px), calc(100vw - 48px)"
-              className="object-cover"
-            />
-          </div>
+          </ol>
         </div>
       </div>
     </section>

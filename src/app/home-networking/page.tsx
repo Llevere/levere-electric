@@ -6,6 +6,7 @@ import {
   BenefitGrid,
   CheckList,
   RelatedLinks,
+  SplitSection,
 } from "@/components/service/ServiceSections";
 import FAQSection from "@/components/FAQ/FAQSection";
 import CtaPanel from "@/components/CtaPanel";
@@ -85,11 +86,8 @@ export default function HomeNetworking() {
         quoteLabel="Discuss a networking project"
       />
 
-      <section className="mx-auto w-full max-w-4xl px-6 py-10">
-        <h2 className="text-2xl font-semibold text-brand-gold">
-          Plan the connections behind your smart home
-        </h2>
-        <p className="mt-4 text-brand-cream/85">
+      <SplitSection title="Plan the connections behind your smart home">
+        <p className="max-w-3xl text-lg leading-relaxed text-brand-cream/85">
           Better home Wi-Fi starts with understanding where the connection
           falls short. A faster internet plan, different access-point locations
           and new data cabling solve different problems. Because the cabling is
@@ -97,13 +95,13 @@ export default function HomeNetworking() {
           receptacles and smart-home controls, especially while a renovation
           has the walls open.
         </p>
-        <p className="mt-4 text-brand-cream/75">
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-cream/75">
           We take on a small number of clearly scoped networking projects, most
           often alongside smart-lighting or renovation work. Every quote
           separates equipment, cabling, configuration and support so you know
           what you are buying.
         </p>
-      </section>
+      </SplitSection>
 
       <BenefitGrid title="What to include in your enquiry" items={BENEFITS} />
 

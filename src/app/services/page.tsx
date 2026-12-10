@@ -12,7 +12,7 @@ import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CtaPanel from "@/components/CtaPanel";
 import { SERVICES } from "./servicesData";
-import ServiceCard from "./ServiceCard";
+import ServiceDirectory from "@/components/Services/ServiceDirectory";
 
 export const metadata: Metadata = pageMetadata(
   "Residential Electrical Services, London ON",
@@ -27,9 +27,15 @@ export default async function Services() {
   ]);
   const images = new Map([...home, ...services]);
 
-  const cards = SERVICES.map((item) => ({
-    item,
+  const items = SERVICES.map((item) => ({
+    title: item.title,
+    description: item.description,
+    // Services without their own page only offer the quote button.
+    href: item.href === "/book" ? undefined : item.href,
+    quote: item.quote,
     src: item.src ?? (item.key ? images.get(item.key) : undefined),
+    duration: item.duration,
+    estimate: item.estimate,
   }));
 
   return (
@@ -52,36 +58,36 @@ export default async function Services() {
           })),
         }}
       />
-      <section className="mx-auto w-full max-w-6xl px-6 pt-8 pb-12">
+      <section className="shell pt-8 pb-16 lg:pb-24">
         <Breadcrumbs items={[{ label: "Services", href: "/services" }]} />
-        <div className="mt-6 mb-12">
-          <h1 className="text-center text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Residential Electrical Services in London, Ontario
+        <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-16">
+          <h1 className="text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-brand-cream sm:text-5xl lg:col-span-6">
+            Residential electrical services in London, Ontario
           </h1>
-          <p className="mx-auto mt-4 max-w-3xl text-center text-sm font-medium text-white/75 sm:text-base">
-            Levere Electric is an owner-operated, ESA-licensed electrical
-            contractor ({LICENCE_LABEL}) serving homeowners in{" "}
-            {AREAS_TEXT}. From an EV charger to a smarter
-            home, start with the service that fits your project. Clean installs,
-            proper permits and clear pricing on every job.
-          </p>
-          <p className="mx-auto mt-3 max-w-3xl text-center text-sm text-white/70">
-            Not sure which one you need?{" "}
-            <Link href="/book" className="link-gold">
-              Send a photo and a short note
-            </Link>{" "}
-            or browse the{" "}
-            <Link href="/photo-gallery" className="link-gold">
-              project photo gallery
-            </Link>
-            .
-          </p>
+          <div className="lg:col-span-6">
+            <p className="text-lg leading-relaxed text-brand-cream/80">
+              Levere Electric is an owner-operated, ESA-licensed electrical
+              contractor ({LICENCE_LABEL}) serving homeowners in {AREAS_TEXT}.
+              From an EV charger to a smarter home, start with the service that
+              fits your project. Clean installs, proper permits and clear
+              pricing on every job.
+            </p>
+            <p className="mt-4 text-base text-brand-cream/75">
+              Not sure which one you need?{" "}
+              <Link href="/book" className="link-gold">
+                Send a photo and a short note
+              </Link>{" "}
+              or browse the{" "}
+              <Link href="/photo-gallery" className="link-gold">
+                project photo gallery
+              </Link>
+              .
+            </p>
+          </div>
         </div>
 
-        <div className="grid justify-center gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {cards.map(({ item, src }, i) => (
-            <ServiceCard key={item.title} item={item} src={src} priority={i < 2} />
-          ))}
+        <div className="mt-12">
+          <ServiceDirectory items={items} heading="h2" priorityCount={2} />
         </div>
       </section>
       <CtaPanel />

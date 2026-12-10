@@ -44,7 +44,7 @@ export default function ArticleBody({ body }: { body: string }) {
             <h2
               key={i}
               id={block.id}
-              className="mt-10 scroll-mt-28 text-2xl font-semibold tracking-tight text-brand-gold"
+              className="mt-12 scroll-mt-28 text-2xl font-medium tracking-tight text-brand-cream md:text-3xl"
             >
               <Inline text={block.text} />
             </h2>
@@ -52,7 +52,7 @@ export default function ArticleBody({ body }: { body: string }) {
             <h3
               key={i}
               id={block.id}
-              className="mt-7 scroll-mt-28 text-xl font-semibold text-white"
+              className="mt-8 scroll-mt-28 text-xl font-medium text-brand-cream"
             >
               <Inline text={block.text} />
             </h3>
@@ -62,7 +62,7 @@ export default function ArticleBody({ body }: { body: string }) {
           return (
             <ul
               key={i}
-              className="my-5 list-disc space-y-2 pl-6 text-brand-cream/85"
+              className="my-5 list-disc space-y-2 pl-6 text-lg text-brand-cream/85 marker:text-brand-cream/45"
             >
               {block.items.map((item, j) => (
                 <li key={j} className="leading-relaxed">
@@ -73,7 +73,7 @@ export default function ArticleBody({ body }: { body: string }) {
           );
         }
         return (
-          <p key={i} className="my-4 leading-relaxed text-brand-cream/85">
+          <p key={i} className="my-5 text-lg leading-relaxed text-brand-cream/85">
             <Inline text={block.text} />
           </p>
         );

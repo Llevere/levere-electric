@@ -42,18 +42,12 @@ export default async function Home() {
   const panel = homeImagesByName.get("panel.jpg") ?? "";
 
   return (
-    <div className=" bg-[radial-gradient(ellipse_at_top,rgba(226,192,81,0.08),transparent_55%)]">
+    <>
       <Hero images={homeImagesByName} />
-      <div className="h-px w-full bg-linear-to-r from-transparent via-brand-gold/25 to-transparent" />
-
       <OurServicesSection />
-      <div className="h-px w-full bg-linear-to-r from-transparent via-brand-gold/25 to-transparent " />
       <WhyChooseUsSection imageSrc={panel} />
-
       <ReviewsSection />
-      <div className="h-px w-full bg-linear-to-r from-transparent via-brand-gold/25 to-transparent" />
       <HomeGuides />
-
       <FAQSection
         id="home-faq"
         title="A few things you might be wondering"
@@ -61,6 +55,6 @@ export default async function Home() {
         items={HOME_FAQS}
       />
       <CtaPanel href="/book" />
-    </div>
+    </>
   );
 }

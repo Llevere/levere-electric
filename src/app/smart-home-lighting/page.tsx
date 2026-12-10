@@ -13,6 +13,7 @@ import {
   BenefitGrid,
   CheckList,
   RelatedLinks,
+  SplitSection,
   StepList,
 } from "@/components/service/ServiceSections";
 import FAQSection from "@/components/FAQ/FAQSection";
@@ -127,11 +128,8 @@ export default async function SmartHomeLighting() {
         }
       />
 
-      <section className="mx-auto w-full max-w-4xl px-6 py-10">
-        <h2 className="text-2xl font-semibold text-brand-gold">
-          A smarter home starts with simpler controls
-        </h2>
-        <p className="mt-4 text-brand-cream/85">
+      <SplitSection title="A smarter home starts with simpler controls">
+        <p className="max-w-3xl text-lg leading-relaxed text-brand-cream/85">
           Smart lighting should make a room easier to use, not harder. That
           means scenes that match how you actually live, physical wall controls
           that a guest can understand, and a system that keeps working when the
@@ -139,12 +137,12 @@ export default async function SmartHomeLighting() {
           professionally installed, communicates by its own Clear Connect
           radio, and can grow from one room to the whole house.
         </p>
-        <p className="mt-4 text-brand-cream/75">
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-cream/75">
           We are a RadioRA 3 certified electrical contractor, so the lighting
           design, the electrical work and the programming come from the same
           person.
         </p>
-      </section>
+      </SplitSection>
 
       <BenefitGrid title="A plan built around your home" items={BENEFITS} />
 
