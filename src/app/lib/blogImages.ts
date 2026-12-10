@@ -4,7 +4,7 @@ import type { BlogPost, PostImage } from "./blog";
 
 type ImageMaps = Record<"home/" | "services/", Map<string, string>>;
 
-/** One Redis read per prefix, shared by every card on a page. */
+/** One index lookup per prefix, shared by every card on a page. */
 export async function loadPostImageMaps(): Promise<ImageMaps> {
   const [home, services] = await Promise.all([
     getImagesByFileName("home/"),

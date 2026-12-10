@@ -1,7 +1,7 @@
 # Getting the Google Drive photos onto the site
 
-The gallery reads from Vercel Blob (folder `gallery/<category>/`) through a
-Redis index. Photos in Google Drive get there in two steps:
+The gallery reads from Vercel Blob (folder `gallery/<category>/`) through an
+index file, `src/app/lib/blobIndex.json`. Photos in Google Drive get there in two steps:
 
 1. **Download from Drive into category folders** (Claude Desktop with the
    Google Drive connector, or by hand). Target layout:
@@ -27,8 +27,9 @@ Redis index. Photos in Google Drive get there in two steps:
    ```
 
    It decodes HEIC, strips EXIF/GPS, caps the long edge at 2048 px, re-encodes
-   as WebP, skips files already in Blob, then rebuilds the Redis index. Redeploy
-   afterwards so the prerendered gallery pages pick up the new photos.
+   as WebP, skips files already in Blob, then rebuilds the index file. Commit
+   `src/app/lib/blobIndex.json` and deploy so the gallery pages pick up the new
+   photos. To rebuild the index on its own, run `npm run sync-images`.
 
 The three EV photos bundled under `public/projects/` are listed in
 `src/app/photo-gallery/localGalleryImages.ts`. Once the same photos are in
