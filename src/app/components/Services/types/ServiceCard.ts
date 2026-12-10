@@ -1,3 +1,5 @@
+import type { Icon } from "@phosphor-icons/react";
+
 export type ServiceCardType = {
   title: string;
   description: string;
@@ -5,5 +7,5 @@ export type ServiceCardType = {
   learnHref: string;
   /** External quote request (Jobber). */
   href: string;
-  Icon: React.ComponentType<{ size?: number; className?: string }>;
+  Icon: Icon;
 };
