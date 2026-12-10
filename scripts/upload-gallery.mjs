@@ -1,19 +1,20 @@
 /**
  * Upload local photo folders (one sub-folder per gallery category) to Vercel
- * Blob as web-sized WebP, then refresh the Redis image index.
+ * Blob as web-sized WebP, then rebuild the image index
+ * (src/app/lib/blobIndex.json).
  * See scripts/DRIVE-PHOTOS.md for the folder layout and usage.
  *
  *   node scripts/upload-gallery.mjs --src="C:\Users\mattl\Desktop\levere-drive" [--dry-run]
  *   Options: --only=<folder>  --allow-new  --no-sync
  *
- * Needs BLOB_READ_WRITE_TOKEN and REDIS_URL in .env.local.
+ * Needs BLOB_READ_WRITE_TOKEN in .env.local.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { list, put } from "@vercel/blob";
 import sharp from "sharp";
 import heicConvert from "heic-convert";
-import { createClient } from "redis";
+import { writeBlobIndex } from "./sync-blob-index.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -129,35 +130,4 @@ for (const entry of readdirSync(SRC)) {
 
 console.log(`\n${DRY ? "Dry run: " : ""}${uploaded} uploaded, ${skipped} skipped.`);
 
-if (SYNC && !DRY && touched.size) {
-  if (!process.env.REDIS_URL) {
-    console.log("REDIS_URL is not set; refresh the index with POST /api/blob-index/sync-all (x-admin-secret header) instead.");
-    process.exit(0);
-  }
-  // Same key format and payload as src/app/lib/blob.ts syncPrefixToRedis().
-  const redis = createClient({ url: process.env.REDIS_URL });
-  await redis.connect();
-  for (const prefix of ["gallery/", ...[...touched].map((f) => `gallery/${f}/`)]) {
-    const blobs = [];
-    let cursor;
-    do {
-      const page = await list({ prefix, cursor });
-      blobs.push(...page.blobs);
-      cursor = page.hasMore ? page.cursor : undefined;
-    } while (cursor);
-    const images = blobs
-      .filter((b) => !b.pathname.endsWith("/") && b.size > 0 && /\.(png|jpe?g|webp|avif)$/i.test(b.pathname))
-      .map((b) => ({
-        url: b.url,
-        pathname: b.pathname,
-        fileName: decodeURIComponent(b.pathname.split("/").pop()),
-        size: b.size,
-        uploadedAt: b.uploadedAt ? new Date(b.uploadedAt).toISOString() : undefined,
-      }))
-      .sort((a, b) => a.pathname.localeCompare(b.pathname));
-    await redis.set(`blobindex:${prefix.replace(/\//g, "__")}`, JSON.stringify(images));
-    console.log(`index ${prefix} -> ${images.length} images`);
-  }
-  await redis.quit();
-  console.log("Redis index refreshed. Redeploy (or wait for the next build) so the prerendered gallery pages pick up the new photos.");
-}
+if (SYNC && !DRY && touched.size) await writeBlobIndex();

@@ -6,16 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync-images": "node scripts/sync-blob-index.mjs"
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "@vercel/analytics": "^1.6.1",
     "@vercel/blob": "^2.0.0",
-    "lucide-react": "^0.561.0",
     "next": "16.0.10",
     "react": "19.2.1",
-    "react-dom": "19.2.1",
-    "redis": "^5.11.0"
+    "react-dom": "19.2.1"
   },
   "browserslist": [
     "last 2 Chrome versions",

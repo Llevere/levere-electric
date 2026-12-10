@@ -16,8 +16,8 @@
  *   - re-encodes as JPEG quality QUALITY (1.2–6.5 MB originals -> ~150–400 KB),
  *   - uploads to the same path (or .jpg for HEIC) and deletes the old object
  *     when the name changed.
- * Then re-run the Redis index:  POST /api/blob-index/sync-all  (x-admin-secret)
- * and redeploy so the prerendered pages pick up the new URLs.
+ * Then rebuild the image index (npm run sync-images), commit it and deploy so
+ * the prerendered pages pick up the new URLs.
  *
  * Setup (once):   npm i -D sharp heic-convert   (already in devDependencies)
  * Dry run:        node scripts/downscale-gallery.mjs --dry-run
@@ -149,7 +149,7 @@ async function main() {
   if (!DRY) {
     console.log(
       `Originals ${BACKUP ? `backed up under ${BACKUP_PREFIX}` : "NOT backed up"}.\n` +
-        "Next: POST /api/blob-index/sync-all with x-admin-secret, then redeploy.",
+        "Next: npm run sync-images, commit src/app/lib/blobIndex.json, then deploy.",
     );
   }
 }

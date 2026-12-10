@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Network } from "lucide-react";
+import { WifiHigh } from "@phosphor-icons/react/ssr";
 import BookNowButton from "@/components/BookNowButton";
 import SkeletonImage from "@/components/SkeletonImage";
 import type { ServiceItem } from "@/types/services";
@@ -36,7 +36,7 @@ export default function ServiceCard({
             aria-hidden="true"
             className="flex h-full items-center justify-center text-brand-gold/80"
           >
-            <Network size={56} strokeWidth={1.25} />
+            <WifiHigh size={64} weight="duotone" />
           </div>
         )}
       </div>

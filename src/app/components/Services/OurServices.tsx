@@ -1,7 +1,7 @@
 import Link from "next/link";
 import OurServiceCard from "./OurServicesCard";
 import type { ServiceCardType } from "./types/ServiceCard";
-import { Car, Lightbulb, Wrench, Zap } from "lucide-react";
+import { ChargingStation, Lightbulb, Lightning, Wrench } from "@phosphor-icons/react/ssr";
 import { JOBBER, PRICE } from "@/lib/site";
 
 const SERVICES: ServiceCardType[] = [
@@ -11,7 +11,7 @@ const SERVICES: ServiceCardType[] = [
       `Professional Level 2 charger installation from ${PRICE.ev}, with a load calculation, ESA permit and inspection, and load-management options.`,
     learnHref: "/ev-charger-installation",
     href: JOBBER.ev,
-    Icon: Car,
+    Icon: ChargingStation,
   },
   {
     title: "Panel & Service Upgrades",
@@ -19,7 +19,7 @@ const SERVICES: ServiceCardType[] = [
       "100A–200A upgrades, meter base repairs, grounding, bonding, and full electrical service upgrades. Load calculation first.",
     learnHref: "/panel-service-upgrades",
     href: JOBBER.panel,
-    Icon: Zap,
+    Icon: Lightning,
   },
   {
     title: "Smart Homes & Lutron Lighting",
