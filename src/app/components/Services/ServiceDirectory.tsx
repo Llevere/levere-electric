@@ -26,8 +26,8 @@ type Props = {
 };
 
 /**
- * Services listed like the circuit directory on a panel door: a number, a
- * label and the detail for each line, with the price where one is published.
+ * Services listed like the circuit directory on a panel door: a label and
+ * the detail for each line, with the price where one is published.
  */
 export default function ServiceDirectory({
   items,
@@ -42,15 +42,8 @@ export default function ServiceDirectory({
         return (
           <li
             key={item.title}
-            className="grid gap-x-8 gap-y-5 border-b border-brand-cream/10 py-6 md:grid-cols-[2rem_11rem_minmax(0,1fr)] lg:grid-cols-[2rem_13rem_minmax(0,1fr)_13rem_11rem] lg:items-center lg:py-7"
+            className="grid gap-x-8 gap-y-5 border-b border-brand-cream/10 py-6 md:grid-cols-[11rem_minmax(0,1fr)] lg:grid-cols-[13rem_minmax(0,1fr)_13rem_11rem] lg:items-center lg:py-7"
           >
-            <span
-              aria-hidden="true"
-              className="hidden pt-1 text-sm tabular-nums text-brand-cream/55 md:row-span-3 md:block lg:row-span-1 lg:pt-0"
-            >
-              {String(i + 1).padStart(2, "0")}
-            </span>
-
             <div className="relative aspect-16/10 w-full overflow-hidden rounded-xl bg-brand-navy-2 md:row-span-3 md:aspect-4/3 lg:row-span-1">
               {item.src ? (
                 <SkeletonImage
@@ -91,7 +84,7 @@ export default function ServiceDirectory({
               </p>
             </div>
 
-            <dl className="flex flex-wrap gap-x-10 gap-y-3 md:col-start-3 lg:col-start-auto lg:flex-col">
+            <dl className="flex flex-wrap gap-x-10 gap-y-3 md:col-start-2 lg:col-start-auto lg:flex-col">
               {item.estimate && (
                 <div>
                   <dt className="text-xs text-brand-cream/55">Price</dt>
@@ -118,7 +111,7 @@ export default function ServiceDirectory({
               )}
             </dl>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:col-start-3 lg:col-start-auto lg:flex-col lg:items-stretch">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:col-start-2 lg:col-start-auto lg:flex-col lg:items-stretch">
               <Link
                 href={item.quote}
                 target="_blank"
