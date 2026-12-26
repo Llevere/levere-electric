@@ -135,7 +135,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label={`Levere Electric on ${label}`}
               >
-                <Icon size={24} aria-hidden />
+                <Icon size={24} weight="fill" aria-hidden />
               </a>
             ))}
           </div>
