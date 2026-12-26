@@ -5,6 +5,8 @@ import Navbar from "./components/Nav/Navbar";
 import Footer from "./components/layout/Footer";
 import JsonLd from "./components/JsonLd";
 import BookingLabels from "./components/BookingLabels";
+import PrivacyBar from "./components/PrivacyBar";
+import VisitorTracking from "./components/VisitorTracking";
 import { Analytics } from "@vercel/analytics/next";
 import {
   AREAS_TEXT,
@@ -16,6 +18,7 @@ import {
   SITE_URL,
   pageMetadata,
 } from "./lib/site";
+import { SHOW_BAR_SCRIPT, TRACKING_ENABLED } from "./lib/tracking";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -116,22 +119,32 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-CA" className={geistSans.variable}>
+    // SHOW_BAR_SCRIPT may add an attribute here before React starts.
+    <html
+      lang="en-CA"
+      className={geistSans.variable}
+      suppressHydrationWarning
+    >
       <body
         className="antialiased min-h-dvh bg-brand-navy font-sans text-brand-cream"
       >
+        {TRACKING_ENABLED && (
+          <script dangerouslySetInnerHTML={{ __html: SHOW_BAR_SCRIPT }} />
+        )}
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
         <JsonLd data={SITE_JSONLD} />
         <div className="min-h-dvh flex flex-col">
           <Navbar />
+          {TRACKING_ENABLED && <PrivacyBar />}
           <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
             {children}
           </main>
           <Footer />
         </div>
         <BookingLabels />
+        {TRACKING_ENABLED && <VisitorTracking />}
         <Analytics />
       </body>
     </html>

@@ -46,6 +46,11 @@ html {
     scroll-padding-top: 6rem;
 }
 
+/* Keep keyboard focus clear of the cookie bar while it is open. */
+html[data-privacy-bar] {
+    scroll-padding-bottom: 13rem;
+}
+
 /* Shared text styles, used as plain class names. */
 @utility link-gold {
     color: var(--color-brand-gold);
@@ -304,6 +309,50 @@ body {
         display: none;
         width: 0;
         height: 0;
+    }
+}
+
+/* The footer is darker than the page, so the page's scrollbar track turns the
+   footer's colour alongside it. --footer-in-view is how much of the footer is
+   on screen: it grows 1px per 1px scrolled once the footer's top edge appears.
+   Set on body because Chromium styles the page scrollbar from there. */
+@property --footer-in-view {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
+@keyframes footer-in-view {
+    to {
+        --footer-in-view: 100vh;
+    }
+}
+
+@supports (animation-timeline: view()) and (timeline-scope: none) {
+    html {
+        timeline-scope: --site-footer;
+    }
+
+    body > div > footer {
+        view-timeline: --site-footer;
+    }
+
+    body {
+        /* Not the shorthand: the build merges animation-timeline into it, which
+           browsers reject. */
+        animation-name: footer-in-view;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --site-footer;
+        animation-range: entry 0% entry calc(0% + 100vh);
+    }
+
+    body::-webkit-scrollbar-track {
+        background: linear-gradient(
+            to top,
+            var(--color-brand-dark-navy) var(--footer-in-view),
+            transparent 0
+        );
     }
 }
 
