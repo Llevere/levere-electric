@@ -53,7 +53,7 @@ export default function Footer() {
   return (
     <footer className="w-full border-t border-brand-cream/10 bg-brand-dark-navy">
       <div className="shell">
-        <div className="grid gap-10 py-12 text-sm text-brand-cream/80 md:grid-cols-2 lg:grid-cols-4 lg:py-16">
+        <div className="grid gap-10 pt-12 pb-10 text-sm text-brand-cream/80 md:grid-cols-2 lg:grid-cols-4 lg:pt-16">
           <div>
             <Image
               src="/FullLogo-Dark.jpg"
