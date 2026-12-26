@@ -11,11 +11,12 @@ const CHOICE_KEY = "levere-tracking-choice";
 const BAR_ATTRIBUTE = "data-privacy-bar";
 export const PRIVACY_BAR_ID = "privacy-bar";
 
-/**
- * Runs before the first paint, so the bar is in place from the start instead
- * of pushing the page down later.
- */
+/** Runs before the first paint, so the bar is in place from the start. */
 export const SHOW_BAR_SCRIPT = `try{var c=localStorage.getItem("${CHOICE_KEY}")}catch(e){}if(c!=="allowed"&&c!=="denied")document.documentElement.setAttribute("${BAR_ATTRIBUTE}","")`;
+
+export const BOOKING_LINK =
+  'a[href*="getjobber.com/"][href*="/public/requests/"]';
+export const PHONE_LINK = 'a[href^="tel:"]';
 
 export const isAdminPath = (path: string) => /^\/admin(\/|$)/.test(path);
 

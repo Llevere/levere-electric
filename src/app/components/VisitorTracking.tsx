@@ -3,6 +3,8 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import {
+  BOOKING_LINK,
+  PHONE_LINK,
   isAdminPath,
   readChoice,
   subscribeToChoice,
@@ -11,8 +13,8 @@ import {
 } from "@/lib/tracking";
 
 const LINK_EVENTS = [
-  ["booking_click", 'a[href*="getjobber.com/"][href*="/public/requests/"]'],
-  ["phone_click", 'a[href^="tel:"]'],
+  ["booking_click", BOOKING_LINK],
+  ["phone_click", PHONE_LINK],
 ] as const;
 
 const FIELD =

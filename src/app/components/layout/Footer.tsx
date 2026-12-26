@@ -21,7 +21,7 @@ const SITE_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-brand-dark-navy">
+    <footer className="w-full bg-brand-dark-navy [[data-privacy-bar]_&]:pb-44">
       <div className="mx-auto w-full max-w-screen-2xl px-6">
         <div className="flex flex-col items-start justify-between gap-10 border-t border-brand-cream/10 py-10 lg:flex-row">
           <div className="flex items-stretch gap-5">
