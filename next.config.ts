@@ -1,49 +1,60 @@
 import type { NextConfig } from "next";
 
+const BLOB_HOST = "https://lsx1noiu2kmtzxqs.public.blob.vercel-storage.com";
+const isDev = process.env.NODE_ENV !== "production";
+const isPreview = process.env.VERCEL_ENV === "preview";
+const isNonProdDeploy =
+  !!process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production";
+
+// Everything the production pages actually load is same-origin: Next chunks,
+// self-hosted Geist, /_next/image, and Vercel Analytics at /_vercel/insights.
+// The only cross-origin resource is the Blob host (lightbox / "open original").
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // Next.js hydration/RSC payloads are inline scripts; a nonce would force every
+  // page to render dynamically, so 'unsafe-inline' stays. 'unsafe-eval' and the
+  // Vercel script host are only needed by `next dev`.
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}${isPreview ? " https://vercel.live" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${BLOB_HOST}`,
+  "font-src 'self'",
+  `connect-src 'self'${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
+  `frame-src ${isPreview ? "https://vercel.live" : "'none'"}`,
+  "frame-ancestors 'none'",
+  "form-action 'self' https://clienthub.getjobber.com",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 const securityHeaders = [
-  // Prevent the site from being embedded in iframes (clickjacking)
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "X-Frame-Options", value: "DENY" },
-  // Stop browsers from guessing MIME types
   { key: "X-Content-Type-Options", value: "nosniff" },
-  // Control how much referrer info is sent
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // Disable browser features that aren't needed
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=()",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   },
-  // Force HTTPS for 1 year once the site is live
   {
     key: "Strict-Transport-Security",
-    value: "max-age=31536000; includeSubDomains",
+    value: "max-age=63072000; includeSubDomains; preload",
   },
-  // Content Security Policy — controls what scripts/styles/resources can load
-  {
-    key: "Content-Security-Policy",
-    value: [
-      "default-src 'self'",
-      // Next.js requires unsafe-inline for its hydration scripts
-      "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
-      // Tailwind and Next.js inject inline styles
-      "style-src 'self' 'unsafe-inline'",
-      // Vercel Blob + data URIs for images
-      `img-src 'self' data: https://lsx1noiu2kmtzxqs.public.blob.vercel-storage.com`,
-      // Geist font is self-hosted by next/font — no external font CDN needed
-      "font-src 'self'",
-      // Vercel Analytics beacon
-      "connect-src 'self' https://vitals.vercel-insights.com",
-      // Prevents other sites from embedding this one
-      "frame-ancestors 'none'",
-      // Restricts where forms can submit
-      "form-action 'self'",
-    ].join("; "),
-  },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  // Keep preview/branch deployments (e.g. dev.levere-electric.ca) out of search.
+  ...(isNonProdDeploy
+    ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+    : []),
 ];
 
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75],
+    // Nothing on the site renders wider than ~1200 CSS px; trimming the list
+    // shortens every srcset and caps the no-srcset fallback at 1920w.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    // Cache optimised images for 30 days instead of the 60-second default
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       {
@@ -54,11 +65,22 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
+    return [{ source: "/(.*)", headers: securityHeaders }];
+  },
+  async redirects() {
     return [
+      // /index is served as a 200 duplicate of the home page otherwise.
+      { source: "/index", destination: "/", permanent: true },
+      // Old Jobber Sites URLs that Google may still hold.
       {
-        source: "/(.*)",
-        headers: securityHeaders,
+        source: "/service/ev-charger-installs",
+        destination: "/ev-charger-installation",
+        permanent: true,
       },
+      { source: "/service/:slug*", destination: "/services", permanent: true },
+      { source: "/contact", destination: "/book", permanent: true },
+      // Old Jobber contact pages (e.g. /contact-8) still get visits.
+      { source: "/:page(contact-[^/]+)", destination: "/book", permanent: true },
     ];
   },
 };

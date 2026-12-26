@@ -1,8 +1,9 @@
-import Image from "next/image";
+import SkeletonImage from "@/components/SkeletonImage";
+import { LICENCE_LABEL } from "@/lib/site";
 
 const FEATURES = [
   {
-    title: "ESA Licensed (ECRA/ESA #7017944)",
+    title: `ESA Licensed (${LICENCE_LABEL})`,
     desc: "Fully certified to perform residential electrical work in Ontario.",
   },
   {
@@ -79,12 +80,14 @@ export default function WhyChooseUsSectionClient({
         {/* Right */}
         <div className="relative">
           <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border border-brand-cream/10 bg-brand-navy/50 shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
-            <Image
+            <SkeletonImage
               src={imageSrc}
               alt="Electrical panel installation"
               fill
               quality={75}
-              sizes="(min-width: 768px) 50vw, 100vw"
+              // Half of the 2xl container minus its padding and the column gap
+              // on desktop; the viewport minus the section padding below that.
+              sizes="(min-width: 1536px) 720px, (min-width: 768px) calc(50vw - 48px), calc(100vw - 48px)"
               className="object-cover"
             />
           </div>

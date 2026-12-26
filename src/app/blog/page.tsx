@@ -1,101 +1,84 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { desc, eq } from "drizzle-orm";
-import BlogPostCard from "@/components/blog/BlogPostCard";
-import { db } from "@/lib/db";
-import { blogPosts } from "@/lib/schema";
-import { isLoggedInAdmin } from "@/lib/adminSession";
+import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import CtaPanel from "@/components/CtaPanel";
+import ArticleCard from "@/components/blog/ArticleCard";
+import { withImages } from "@/lib/blogImages";
+import { BLOG_CATEGORIES, CATEGORY_SERVICE } from "@/lib/blog";
+import { BUSINESS, BUSINESS_ID, SITE_URL, pageMetadata } from "@/lib/site";
+import { getPostsSorted } from "./posts";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Helpful electrical articles from Levere Electric on upgrades, repairs, safety, and home power projects.",
-  alternates: {
-    canonical: "/blog",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "Electrical Guides for London, ON Homeowners",
+  "Plain-language answers about EV charger costs, panel upgrades, Lutron smart lighting and home Wi-Fi from a licensed electrician in London, Ontario.",
+  "/blog",
+);
 
-export default async function BlogPage() {
-  const adminView = await isLoggedInAdmin();
 
-  const query = db
-    .select({
-      id: blogPosts.id,
-      title: blogPosts.title,
-      slug: blogPosts.slug,
-      excerpt: blogPosts.excerpt,
-      published: blogPosts.published,
-      createdAt: blogPosts.createdAt,
-    })
-    .from(blogPosts)
-    .$dynamic();
-
-  const posts = await (
-    adminView ? query : query.where(eq(blogPosts.published, true))
-  ).orderBy(desc(blogPosts.createdAt));
+export default async function BlogIndex() {
+  const posts = await withImages(getPostsSorted());
 
   return (
-    <div>
-      <section className="mx-auto w-full max-w-6xl px-6 py-14 md:py-18">
-        <div className="max-w-3xl">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand-gold">
-            Blog
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-brand-cream md:text-5xl">
-            Electrical advice for homeowners in and around London, Ontario
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          "@id": `${SITE_URL}/blog#blog`,
+          name: "Levere Electric Homeowner Guides",
+          url: `${SITE_URL}/blog`,
+          inLanguage: "en-CA",
+          publisher: { "@id": BUSINESS_ID },
+          blogPost: posts.map((p) => ({
+            "@type": "BlogPosting",
+            headline: p.title,
+            url: `${SITE_URL}/blog/${p.slug}`,
+            datePublished: p.publishedAt,
+            dateModified: p.updatedAt,
+          })),
+        }}
+      />
+      <section className="mx-auto w-full max-w-6xl px-6 pt-8 pb-14">
+        <Breadcrumbs items={[{ label: "Guides", href: "/blog" }]} />
+        <div className="mt-6 max-w-3xl">
+          <p className="eyebrow">Homeowner guides</p>
+          <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+            Good questions.{" "}
+            <span className="text-brand-gold">Clear answers.</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-brand-cream/75 md:text-lg">
-            Straightforward articles on panel upgrades, EV chargers, repairs,
-            and practical ways to keep your home safe and ready for what&apos;s
-            next.
+          <p className="mt-5 text-lg leading-relaxed text-brand-cream/85">
+            Understand your options before your next home project. Practical
+            advice on EV charging, panel upgrades, Lutron smart lighting and a
+            better-connected home, written by {BUSINESS.owner}, a licensed
+            electrician in London, Ontario.
           </p>
         </div>
 
-        {adminView ? (
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-gold/30 bg-brand-gold/10 px-5 py-4">
-            <div>
-              <p className="text-sm font-semibold text-brand-gold">
-                Admin view enabled
-              </p>
-              <p className="text-sm text-brand-cream/75">
-                Draft posts are visible here while you&apos;re logged in.
-              </p>
-            </div>
+        <nav aria-label="Topics" className="mt-8 flex flex-wrap gap-2">
+          {BLOG_CATEGORIES.map((c) => (
             <Link
-              href="/admin/posts"
-              className="inline-flex items-center rounded-lg bg-brand-gold px-4 py-2 text-sm font-semibold text-brand-navy transition-colors hover:bg-brand-gold-3"
+              key={c}
+              href={CATEGORY_SERVICE[c].page}
+              className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-brand-cream/80 transition hover:border-brand-gold/50 hover:text-brand-gold"
             >
-              Manage posts
+              {c}
+              <span className="sr-only"> service page</span>
             </Link>
-          </div>
-        ) : null}
+          ))}
+        </nav>
 
-        {posts.length === 0 ? (
-          <div className="mt-12 rounded-3xl border border-white/10 bg-white/5 px-8 py-14 text-center">
-            <h2 className="text-2xl font-semibold text-brand-cream">
-              No posts yet
-            </h2>
-            <p className="mt-3 text-brand-cream/70">
-              New articles will appear here once they&apos;re published.
-            </p>
-          </div>
-        ) : (
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {posts.map((post) => (
-              <BlogPostCard
-                key={post.id}
-                id={post.id}
-                title={post.title}
-                excerpt={post.excerpt ?? ""}
-                slug={post.slug}
-                createdAt={post.createdAt}
-                published={post.published}
-                adminView={adminView}
-              />
-            ))}
-          </div>
-        )}
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post, i) => (
+            <ArticleCard key={post.slug} post={post} priority={i === 0} />
+          ))}
+        </div>
       </section>
-    </div>
+      <CtaPanel
+        title="Have a question about your home?"
+        text="Send a few photos and a short description. We will tell you what your home needs and what it does not."
+        href="/book"
+      />
+    </>
   );
 }
