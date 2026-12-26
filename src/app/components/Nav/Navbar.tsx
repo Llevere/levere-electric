@@ -62,7 +62,7 @@ export default function Navbar() {
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
-              className="md:hidden inline-flex items-center justify-center rounded-md p-2
+              className="lg:hidden inline-flex items-center justify-center rounded-md p-2
                 text-brand-cream hover:bg-brand-cream/10 transition-colors"
             >
               <div className="relative h-5 w-6">

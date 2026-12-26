@@ -2,12 +2,10 @@ export type NavItem = {
   label: string;
   href: string;
   match?: "exact" | "startsWith";
-  /** Hidden from the desktop bar below `lg` (the logo already links home). */
-  desktopFromLg?: boolean;
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/", match: "exact", desktopFromLg: true },
+  { label: "Home", href: "/", match: "exact" },
   { label: "EV Chargers", href: "/ev-charger-installation", match: "startsWith" },
   { label: "Smart Homes", href: "/smart-home-lighting", match: "startsWith" },
   { label: "Services", href: "/services", match: "startsWith" },
@@ -15,7 +13,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Guides", href: "/blog", match: "startsWith" },
 ];
 
-/** Extra destinations shown only in the phone menu. */
+/** Extra destinations shown only in the phone and tablet menu. */
 export const MOBILE_EXTRA_ITEMS: NavItem[] = [
   { label: "Panel & Service Upgrades", href: "/panel-service-upgrades", match: "startsWith" },
   { label: "Home Networking", href: "/home-networking", match: "startsWith" },

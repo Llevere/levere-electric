@@ -15,7 +15,7 @@ export default function MobileMenu({ open, onClose }: Props) {
     return (
         <div
             className={[
-                "md:hidden",
+                "lg:hidden",
                 "fixed left-0 right-0 z-40",
                 "top-20",
                 open ? "pointer-events-auto" : "pointer-events-none",
