@@ -78,11 +78,15 @@ export default function PrivacyBar() {
       id={PRIVACY_BAR_ID}
       tabIndex={-1}
       aria-label="Cookie choices"
-      className="fixed inset-x-3 bottom-3 z-30 hidden rounded-xl border border-brand-cream/15 bg-brand-dark-navy p-4 shadow-[0_12px_32px_rgba(0,0,0,0.45)] outline-none transition-[translate,visibility] duration-200 data-away:invisible data-away:translate-y-[calc(100%+1rem)] motion-reduce:transition-none sm:left-auto sm:right-4 sm:bottom-4 sm:w-96 [[data-privacy-bar]_&]:block"
+      className="fixed inset-x-3 bottom-3 z-30 hidden rounded-xl bg-brand-cream p-4 text-brand-navy shadow-[0_12px_40px_rgba(0,0,0,0.6)] outline-none transition-[translate,visibility] duration-500 ease-out-soft data-away:duration-200 starting:translate-y-[calc(100%+1rem)] data-away:invisible data-away:translate-y-[calc(100%+1rem)] motion-reduce:transition-none sm:left-auto sm:right-6 sm:bottom-6 sm:w-104 sm:p-5 [[data-privacy-bar]_&]:block"
     >
-      <p className="text-sm text-brand-cream/85">
+      <p className="font-semibold">Can we use cookies?</p>
+      <p className="mt-1 text-sm">
         We use cookies to see how visitors use our site, so we can improve it.{" "}
-        <Link href="/privacy" className="link-gold">
+        <Link
+          href="/privacy"
+          className="font-medium underline underline-offset-4 focus-visible:outline-brand-navy"
+        >
           Privacy and cookies
         </Link>
       </p>
@@ -92,7 +96,7 @@ export default function PrivacyBar() {
             key={choice}
             type="button"
             onClick={() => choose(choice)}
-            className="btn btn-secondary flex-1"
+            className="btn flex-1 bg-brand-navy text-brand-cream hover:bg-brand-navy-3 focus-visible:outline-brand-navy"
           >
             {label}
           </button>

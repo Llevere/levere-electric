@@ -48,7 +48,7 @@ html {
 
 /* Keep keyboard focus clear of the cookie bar while it is open. */
 html[data-privacy-bar] {
-    scroll-padding-bottom: 11rem;
+    scroll-padding-bottom: 13rem;
 }
 
 /* Shared text styles, used as plain class names. */
