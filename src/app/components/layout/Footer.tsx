@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import BookNowButton from "../BookNowButton";
+import { PrivacyChoicesButton } from "../PrivacyBar";
 import { ALL_AREAS_TEXT, BUSINESS, PHONE_HREF } from "@/lib/site";
+import { TRACKING_ENABLED } from "@/lib/tracking";
 
 const SERVICE_LINKS = [
   { label: "EV Charger Installation", href: "/ev-charger-installation" },
@@ -138,8 +140,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-brand-cream/10 py-6 text-xs text-brand-cream/50">
-          © {new Date().getFullYear()} Levere Electric. All rights reserved.
+        <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-brand-cream/10 py-6 text-xs text-brand-cream/50">
+          <span>
+            © {new Date().getFullYear()} Levere Electric. All rights reserved.
+          </span>
+          <Link className="hover:text-brand-gold" href="/privacy">
+            Privacy
+          </Link>
+          {TRACKING_ENABLED && (
+            <PrivacyChoicesButton className="cursor-pointer hover:text-brand-gold" />
+          )}
         </div>
       </div>
     </footer>

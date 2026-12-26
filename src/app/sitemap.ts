@@ -75,5 +75,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     ...galleryFolders,
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified: new Date("2026-12-25T00:00:00Z"),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
   ];
 }
