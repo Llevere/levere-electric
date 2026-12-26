@@ -14,15 +14,15 @@ const STORAGE_KEY = "levere-lead-source";
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 const GOOGLE_CLICK_IDS = ["gclid", "gbraid", "wbraid"];
-const PAID_MEDIUM = /^(cpc|ppc|ads?|paid.*)$/i;
+export const PAID_MEDIUM = /^(cpc|ppc|ads?|paid.*)$/i;
 const FACEBOOK_NAME = /^(facebook|fb|meta)$/i;
 const INSTAGRAM_NAME = /^(instagram|ig)$/i;
 
 // Search only: mail.google.com and similar count as ordinary links.
-const GOOGLE_SEARCH_HOST =
+export const GOOGLE_SEARCH_HOST =
   /^((www\.)?google\.([a-z]{2,3}|com?\.[a-z]{2})|com\.google\.android\.googlequicksearchbox)$/;
-const FACEBOOK_HOST = /(^|\.)(facebook|fb)\.com$/;
-const INSTAGRAM_HOST = /(^|\.)instagram\.com$/;
+export const FACEBOOK_HOST = /(^|\.)(facebook|fb)\.com$/;
+export const INSTAGRAM_HOST = /(^|\.)instagram\.com$/;
 
 /** `save: "ifEmpty"` never replaces a source that is already saved. */
 type Landing = { labels: Labels; save: "always" | "ifEmpty" };
