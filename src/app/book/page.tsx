@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "@phosphor-icons/react/ssr";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import SkeletonImage from "@/components/SkeletonImage";
+import { getImagesByFileName } from "@/lib/homeImages";
 import {
   AREAS_TEXT,
   BUSINESS,
@@ -17,24 +19,28 @@ export const metadata: Metadata = pageMetadata(
   "/book",
 );
 
+/** `image` is a /public path, or a file name in the Blob home/ or services/ folder. */
 const REQUESTS = [
   {
     title: "EV charger installation",
     desc: "Level 2 chargers for Tesla, Ford, Hyundai/Kia, GM, VW and more. A photo of your panel and the spot you want the charger gets you a faster quote.",
     href: JOBBER.ev,
     learn: "/ev-charger-installation",
+    image: "/projects/tesla-wall-connector.webp",
   },
   {
     title: "Panel or service upgrade",
     desc: "100A to 200A upgrades, panel replacements, grounding and bonding. Include a photo of the panel with the cover on.",
     href: JOBBER.panel,
     learn: "/panel-service-upgrades",
+    image: "panel.jpg",
   },
   {
     title: "Smart homes, networking, lighting and repairs",
     desc: "Lutron RadioRA 3 lighting, a UniFi enquiry, troubleshooting, lighting, receptacles, renovations, pool and hot-tub circuits, aluminum wiring pigtails.",
     href: JOBBER.general,
     learn: "/services",
+    image: "residential-lighting.jpeg",
   },
 ] as const;
 
@@ -46,7 +52,17 @@ const HELPFUL = [
   "For networking: a floor plan or room list and where the Wi-Fi lets you down.",
 ] as const;
 
-export default function Book() {
+export default async function Book() {
+  const [home, services] = await Promise.all([
+    getImagesByFileName("home/"),
+    getImagesByFileName("services/"),
+  ]);
+  const blob = new Map([...home, ...services]);
+  const requests = REQUESTS.map(({ image, ...r }) => ({
+    ...r,
+    src: image.startsWith("/") ? image : blob.get(image),
+  }));
+
   return (
     <section className="shell pt-8 pb-16 lg:pb-24">
       <Breadcrumbs items={[{ label: "Request a quote", href: "/book" }]} />
@@ -108,44 +124,50 @@ export default function Book() {
 
         <div className="lg:col-span-7">
           <h2 className="sr-only">Choose a request type</h2>
-          <ol className="border-t border-brand-cream/10">
-            {REQUESTS.map((r, i) => (
+          <ul className="space-y-5">
+            {requests.map((r) => (
               <li
                 key={r.title}
-                className="grid gap-x-6 gap-y-4 border-b border-brand-cream/10 py-6 sm:grid-cols-[2rem_minmax(0,1fr)_auto] sm:items-center"
+                className="overflow-hidden rounded-2xl border border-brand-cream/15 bg-brand-navy-2 transition-colors hover:border-brand-gold/60 sm:flex"
               >
-                <span
-                  aria-hidden="true"
-                  className="hidden text-sm tabular-nums text-brand-cream/55 sm:block"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="text-xl font-medium text-brand-cream">
+                {r.src && (
+                  <div className="relative aspect-16/9 shrink-0 sm:aspect-auto sm:w-48 xl:w-60">
+                    <SkeletonImage
+                      src={r.src}
+                      alt={`${r.title} by Levere Electric, London, Ontario`}
+                      fill
+                      quality={75}
+                      sizes="(min-width: 1280px) 240px, (min-width: 640px) 192px, calc(100vw - 48px)"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <div className="p-6">
+                  <h3 className="text-2xl font-medium tracking-tight text-brand-cream">
                     {r.title}
                   </h3>
-                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-brand-cream/75">
+                  <p className="mt-2 text-base leading-relaxed text-brand-cream/80">
                     {r.desc}
                   </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-3 sm:flex-col sm:items-stretch">
-                  <Link
-                    href={r.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary"
-                  >
-                    Start request
-                  </Link>
-                  <Link href={r.learn} className="link-quiet sm:justify-center">
-                    Learn more
-                    <span className="sr-only"> about {r.title.toLowerCase()}</span>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <Link
+                      href={r.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                    >
+                      Start request
+                    </Link>
+                    <Link href={r.learn} className="link-quiet">
+                      Learn more
+                      <span className="sr-only"> about {r.title.toLowerCase()}</span>
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </li>
             ))}
-          </ol>
+          </ul>
 
           <h2 className="mt-12 text-2xl font-medium tracking-tight text-brand-cream">
             Helpful details to include
