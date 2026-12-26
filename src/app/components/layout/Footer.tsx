@@ -145,7 +145,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Levere Electric. All rights reserved.
           </span>
           <Link className="hover:text-brand-gold" href="/privacy">
-            Privacy
+            Privacy and cookies
           </Link>
           {TRACKING_ENABLED && (
             <PrivacyChoicesButton className="cursor-pointer hover:text-brand-gold" />

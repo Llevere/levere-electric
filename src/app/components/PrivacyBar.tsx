@@ -32,16 +32,15 @@ export default function PrivacyBar() {
     <section
       id={PRIVACY_BAR_ID}
       tabIndex={-1}
-      aria-label="Privacy choices"
+      aria-label="Cookie choices"
       className="hidden scroll-mt-20 border-b border-brand-cream/10 bg-brand-dark-navy outline-none [[data-privacy-bar]_&]:block"
     >
       <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-3 px-6 py-3 md:flex-row md:items-center md:justify-between md:gap-8">
         <p className="text-sm text-brand-cream/85">
-          Can we see how you use this site, including the pages you visit and
-          what you click? It helps us improve it. We don&apos;t record what you
-          type.{" "}
+          We use cookies to see how visitors use our site, so we can improve
+          it.{" "}
           <Link href="/privacy" className="link-gold">
-            Privacy
+            Privacy and cookies
           </Link>
         </p>
         <div className="flex shrink-0 gap-3">
@@ -65,7 +64,7 @@ export default function PrivacyBar() {
 export function PrivacyChoicesButton({ className }: { className?: string }) {
   return (
     <button type="button" onClick={openPrivacyBar} className={className}>
-      Privacy choices
+      Cookie choices
     </button>
   );
 }

@@ -92,7 +92,7 @@ function load() {
       defaults: "2026-08-30", // page views on every page change, among others
       opt_out_capturing_by_default: true,
       opt_out_persistence_by_default: true,
-      persistence: "localStorage", // no cookies
+      persistence: "localStorage+cookie", // the cookie the bar asks about
       // A queue would still be sent after the visitor changes to "No thanks".
       request_batching: false,
       before_send: beforeSend,

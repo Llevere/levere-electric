@@ -4,8 +4,8 @@ import { BUSINESS, PHONE_HREF, pageMetadata } from "@/lib/site";
 import { TRACKING_ENABLED } from "@/lib/tracking";
 
 export const metadata = pageMetadata(
-  "Privacy",
-  `What ${BUSINESS.name} records when you visit this website, why, how long it is kept, and how to say no.`,
+  "Privacy and Cookies",
+  `What ${BUSINESS.name} records when you visit this website, why, how long it is kept, and how to say no to cookies.`,
   "/privacy",
 );
 
@@ -42,9 +42,9 @@ function PolicyLink({ href, children }: { href: string; children: string }) {
 export default function PrivacyPage() {
   return (
     <article className="mx-auto w-full max-w-3xl px-6 pt-8 pb-14 leading-relaxed text-brand-cream/85">
-      <Breadcrumbs items={[{ label: "Privacy", href: "/privacy" }]} />
+      <Breadcrumbs items={[{ label: "Privacy and cookies", href: "/privacy" }]} />
       <h1 className="mt-6 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-        Privacy
+        Privacy and cookies
       </h1>
       <p className="mt-4">
         This page explains what {BUSINESS.name} records when you visit this
@@ -67,8 +67,14 @@ export default function PrivacyPage() {
         </ul>
         <p>
           We don&apos;t record your screen or what you type, and we don&apos;t
-          send PostHog your name, phone number or email address. A random ID saved in your
-          browser lets PostHog recognise a return visit.
+          send PostHog your name, phone number or email address.
+        </p>
+        <p>
+          PostHog saves cookies, which are small files in your browser. They hold
+          a random ID so it can recognise a return visit, and it keeps a copy in
+          your browser&apos;s storage. The cookies last for up to a year. They
+          are only set after you press Allow, and they are deleted if you change
+          to No thanks.
         </p>
         <p>
           PostHog stores this information for us in the United States. It is
@@ -105,7 +111,7 @@ export default function PrivacyPage() {
               <PrivacyChoicesButton className="link-gold cursor-pointer" />
             </>
           ) : (
-            " with the Privacy choices link at the bottom of every page"
+            " with the Cookie choices link at the bottom of every page"
           )}
           . If you change to No thanks, it stops right away. Your choice
           is saved in your browser, so clearing your browser&apos;s data means
