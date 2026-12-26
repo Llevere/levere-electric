@@ -19,20 +19,10 @@ function formatMonth(dateString: string): string {
 
 type Review = (typeof REVIEWS)[number];
 
-/** One review, shown in full. `featured` sets the larger type of the lead review. */
-function ReviewFigure({
-  review,
-  featured = false,
-}: {
-  review: Review;
-  featured?: boolean;
-}) {
+/** One review, shown in full. */
+function ReviewFigure({ review }: { review: Review }) {
   return (
-    <figure
-      className={`flex h-full flex-col rounded-2xl border border-brand-cream/10 bg-brand-navy-2 ${
-        featured ? "p-6 lg:p-10" : "p-6"
-      }`}
-    >
+    <figure className="flex h-full flex-col rounded-2xl border border-brand-cream/10 bg-brand-navy-2 p-6">
       <div
         className="flex gap-0.5"
         role="img"
@@ -42,13 +32,7 @@ function ReviewFigure({
           <StarIcon key={i} filled={i < review.rating} />
         ))}
       </div>
-      <blockquote
-        className={`mt-4 whitespace-pre-line text-brand-cream/90 ${
-          featured
-            ? "text-lg leading-relaxed lg:text-xl lg:leading-relaxed"
-            : "text-sm leading-relaxed"
-        }`}
-      >
+      <blockquote className="mt-4 whitespace-pre-line leading-relaxed text-brand-cream/90">
         {review.text}
       </blockquote>
       <figcaption className="mt-auto flex items-center justify-between gap-4 pt-6">
@@ -65,11 +49,6 @@ function ReviewFigure({
 }
 
 export default function ReviewsSection() {
-  // The longest review leads; the rest sit beside it.
-  const [lead, ...rest] = [...REVIEWS].sort(
-    (a, b) => b.text.length - a.text.length,
-  );
-
   return (
     <section
       aria-labelledby="reviews-heading"
@@ -92,15 +71,10 @@ export default function ReviewsSection() {
             </a>
           }
         />
-        <div className="mt-10 grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <ReviewFigure review={lead} featured />
-          </div>
-          <div className="grid gap-6 lg:col-span-5">
-            {rest.map((review) => (
-              <ReviewFigure key={review.name} review={review} />
-            ))}
-          </div>
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {REVIEWS.map((review) => (
+            <ReviewFigure key={review.name} review={review} />
+          ))}
         </div>
       </div>
     </section>
