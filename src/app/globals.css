@@ -46,6 +46,11 @@ html {
     scroll-padding-top: 6rem;
 }
 
+/* Keep keyboard focus clear of the cookie bar while it is open. */
+html[data-privacy-bar] {
+    scroll-padding-bottom: 11rem;
+}
+
 /* Shared text styles, used as plain class names. */
 @utility link-gold {
     color: var(--color-brand-gold);

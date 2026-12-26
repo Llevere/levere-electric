@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { FacebookLogo, InstagramLogo } from "@phosphor-icons/react/ssr";
 import BookNowButton from "../BookNowButton";
+import { PrivacyChoicesButton } from "../PrivacyBar";
 import { ALL_AREAS_TEXT, BUSINESS, PHONE_HREF } from "@/lib/site";
+import { TRACKING_ENABLED } from "@/lib/tracking";
 
 const SERVICE_LINKS = [
   { label: "EV Charger Installation", href: "/ev-charger-installation" },
@@ -51,7 +53,7 @@ function LinkColumn({
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-brand-cream/10 bg-brand-dark-navy">
+    <footer className="w-full border-t border-brand-cream/10 bg-brand-dark-navy [[data-privacy-bar]_&]:pb-44">
       <div className="shell">
         <div className="grid gap-10 pt-12 pb-10 text-sm text-brand-cream/80 md:grid-cols-2 lg:grid-cols-4 lg:pt-16">
           <div>
@@ -121,8 +123,18 @@ export default function Footer() {
         </div>
 
         <div className="flex items-center justify-between gap-4 border-t border-brand-cream/10 py-4 text-xs text-brand-cream/50">
-          <div>
-            © {new Date().getFullYear()} Levere Electric. All rights reserved.
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <span>
+              © {new Date().getFullYear()} Levere Electric. All rights reserved.
+            </span>
+            <Link className={LINK_CLASS} href="/privacy">
+              Privacy and cookies
+            </Link>
+            {TRACKING_ENABLED && (
+              <PrivacyChoicesButton
+                className={`cursor-pointer ${LINK_CLASS}`}
+              />
+            )}
           </div>
           {/* Negative margin lines the icon, not its tap area, up with the edge. */}
           <div className="-mr-2.5 flex">

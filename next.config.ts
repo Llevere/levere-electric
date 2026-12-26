@@ -8,17 +8,18 @@ const isNonProdDeploy =
 
 // Everything the production pages actually load is same-origin: Next chunks,
 // self-hosted Geist, /_next/image, and Vercel Analytics at /_vercel/insights.
-// The only cross-origin resource is the Blob host (lightbox / "open original").
+// The cross-origin resources are the Blob host (lightbox / "open original") and
+// PostHog.
 const contentSecurityPolicy = [
   "default-src 'self'",
   // Next.js hydration/RSC payloads are inline scripts; a nonce would force every
   // page to render dynamically, so 'unsafe-inline' stays. 'unsafe-eval' and the
   // Vercel script host are only needed by `next dev`.
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}${isPreview ? " https://vercel.live" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}${isPreview ? " https://vercel.live" : ""} https://*.posthog.com`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${BLOB_HOST}`,
   "font-src 'self'",
-  `connect-src 'self'${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
+  `connect-src 'self'${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""} https://*.posthog.com`,
   `frame-src ${isPreview ? "https://vercel.live" : "'none'"}`,
   "frame-ancestors 'none'",
   "form-action 'self' https://clienthub.getjobber.com",
