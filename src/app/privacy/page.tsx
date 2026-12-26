@@ -19,8 +19,10 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mt-9 space-y-4">
-      <h2 className="text-xl font-semibold text-brand-gold">{title}</h2>
+    <section className="mt-12 max-w-3xl space-y-4">
+      <h2 className="text-2xl font-medium tracking-tight text-brand-cream">
+        {title}
+      </h2>
       {children}
     </section>
   );
@@ -41,12 +43,12 @@ function PolicyLink({ href, children }: { href: string; children: string }) {
 
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto w-full max-w-3xl px-6 pt-8 pb-14 leading-relaxed text-brand-cream/85">
+    <article className="shell pt-8 pb-16 leading-relaxed text-brand-cream/80 lg:pb-24">
       <Breadcrumbs items={[{ label: "Privacy and cookies", href: "/privacy" }]} />
-      <h1 className="mt-6 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+      <h1 className="mt-8 text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-brand-cream sm:text-5xl">
         Privacy and cookies
       </h1>
-      <p className="mt-4">
+      <p className="mt-6 max-w-3xl text-lg">
         This page explains what {BUSINESS.name} records when you visit this
         website, and how to say no. Last updated {UPDATED}.
       </p>

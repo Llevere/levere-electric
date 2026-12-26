@@ -21,10 +21,10 @@ const SITE_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-brand-dark-navy [[data-privacy-bar]_&]:pb-44">
-      <div className="mx-auto w-full max-w-screen-2xl px-6">
-        <div className="flex flex-col items-start justify-between gap-10 border-t border-brand-cream/10 py-10 lg:flex-row">
-          <div className="flex items-stretch gap-5">
+    <footer className="w-full border-t border-brand-cream/10 bg-brand-dark-navy [[data-privacy-bar]_&]:pb-44">
+      <div className="shell">
+        <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_auto]">
+          <div className="flex items-start gap-5">
             <div className="relative h-16 w-32 shrink-0">
               <Image
                 src="/FullLogo-Dark.jpg"
@@ -36,8 +36,8 @@ export default function Footer() {
               />
             </div>
 
-            <div className="flex flex-col justify-center text-sm text-brand-cream/80 leading-relaxed">
-              <div className="text-base font-semibold text-brand-cream">
+            <div className="text-sm leading-relaxed text-brand-cream/80">
+              <div className="text-base font-medium text-brand-cream">
                 Levere Electric
               </div>
               <div>Owner-operated by {BUSINESS.owner}</div>
@@ -48,21 +48,21 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Services" className="text-sm text-brand-cream/80">
-            <div className="text-brand-gold">Services</div>
-            <ul className="mt-1 space-y-1">
+            <div className="font-medium text-brand-cream">Services</div>
+            <ul className="mt-2 space-y-2">
               {SERVICE_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link className="hover:text-brand-gold" href={l.href}>
+                  <Link className="transition-colors hover:text-brand-gold" href={l.href}>
                     {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="mt-3 text-brand-gold">Explore</div>
-            <ul className="mt-1 space-y-1">
+            <div className="mt-6 font-medium text-brand-cream">Explore</div>
+            <ul className="mt-2 space-y-2">
               {SITE_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link className="hover:text-brand-gold" href={l.href}>
+                  <Link className="transition-colors hover:text-brand-gold" href={l.href}>
                     {l.label}
                   </Link>
                 </li>
@@ -72,13 +72,13 @@ export default function Footer() {
 
           <div className="text-sm text-brand-cream/80">
             <div>
-              <span className="text-brand-gold">Phone:</span>{" "}
+              <span className="text-brand-cream/55">Phone</span>{" "}
               <a className="hover:text-brand-gold" href={PHONE_HREF}>
                 {BUSINESS.phone}
               </a>
             </div>
             <div className="mt-1">
-              <span className="text-brand-gold">Email:</span>{" "}
+              <span className="text-brand-cream/55">Email</span>{" "}
               <a
                 className="hover:text-brand-gold"
                 href={`mailto:${BUSINESS.email}`}
@@ -86,14 +86,14 @@ export default function Footer() {
                 {BUSINESS.email}
               </a>
             </div>
-            <div className="mt-2">
-              <div className="text-brand-gold">Serving</div>
+            <div className="mt-4">
+              <div className="text-brand-cream/55">Serving</div>
               <div className="max-w-xs">
                 {ALL_AREAS_TEXT} &amp; surrounding area
               </div>
             </div>
-            <div className="mt-2">
-              <div className="text-brand-gold">Find us on</div>
+            <div className="mt-4">
+              <div className="text-brand-cream/55">Find us on</div>
               <div className="flex gap-3">
                 <a
                   className="hover:text-brand-gold"
@@ -128,14 +128,14 @@ export default function Footer() {
                   Instagram
                 </a>
               </div>
-              <div className="mt-2">
-                <span className="text-brand-gold">Hours:</span>{" "}
+              <div className="mt-4">
+                <span className="text-brand-cream/55">Hours</span>{" "}
                 {BUSINESS.openingHoursLabel}
               </div>
             </div>
           </div>
 
-          <div className="w-full lg:w-auto">
+          <div>
             <BookNowButton />
           </div>
         </div>

@@ -96,7 +96,7 @@ export const FEATURES = [
     desc: "Tesla, Ford, Hyundai/Kia, GM, VW, Polestar, Rivian — we install all major chargers.",
   },
   {
-    title: "Clean, Professional, Premium Work",
+    title: "Clean, Professional Work",
     desc: "Neat cable runs, proper bonding & grounding. No sloppy handyman installs.",
   },
   {

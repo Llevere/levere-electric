@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight, Check } from "@phosphor-icons/react/ssr";
 import { notFound } from "next/navigation";
 import SkeletonImage from "@/components/SkeletonImage";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -83,30 +84,33 @@ export default async function ArticlePage({ params }: Props) {
         }}
       />
 
-      <article className="mx-auto w-full max-w-6xl px-6 pt-8">
+      <article className="shell pt-8">
         <Breadcrumbs
           items={[
             { label: "Guides", href: "/blog" },
             { label: post.title, href: `/blog/${post.slug}` },
           ]}
         />
-        <header className="mt-6 max-w-3xl">
+        <div
+          className={`mt-8 grid items-center gap-10 lg:gap-16 ${current.imageUrl ? "lg:grid-cols-12" : ""}`}
+        >
+        <header className={current.imageUrl ? "lg:col-span-7" : "max-w-3xl"}>
           <p className="eyebrow">
             {post.category}
             <span className="px-2 text-brand-cream/35" aria-hidden="true">
               /
             </span>
-            <span className="normal-case tracking-normal text-brand-cream/60">
+            <span className="font-normal text-brand-cream/65">
               {readingMinutes(post.body)} min read
             </span>
           </p>
-          <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h1 className="mt-3 text-4xl font-medium leading-[1.1] tracking-[-0.02em] text-brand-cream sm:text-5xl">
             {post.title}
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-brand-cream/85">
+          <p className="mt-6 text-lg leading-relaxed text-brand-cream/80">
             {post.description}
           </p>
-          <p className="mt-4 text-sm text-brand-cream/60">
+          <p className="mt-5 text-sm text-brand-cream/65">
             By {BUSINESS.owner}, {BUSINESS.name} ·{" "}
             <time dateTime={post.publishedAt}>
               {formatDate(post.publishedAt)}
@@ -124,37 +128,42 @@ export default async function ArticlePage({ params }: Props) {
         </header>
 
         {current.imageUrl && (
-          <div className="relative mt-8 aspect-16/9 w-full overflow-hidden rounded-2xl border border-brand-cream/10 bg-brand-navy-2 md:aspect-2/1">
+          <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl border border-brand-cream/10 bg-brand-navy-2 lg:col-span-5 lg:aspect-4/3">
             <SkeletonImage
               src={current.imageUrl}
               alt={post.imageAlt}
               fill
               priority
               quality={75}
-              sizes="(min-width: 1200px) 1152px, calc(100vw - 48px)"
+              sizes="(min-width: 1440px) 540px, (min-width: 1024px) 40vw, calc(100vw - 48px)"
               className="object-cover"
             />
           </div>
         )}
 
-        <div className="mt-10 grid gap-10 pb-12 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <div>
+        </div>
+
+        <div className="mt-12 grid gap-10 border-t border-brand-cream/10 pt-12 pb-16 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-8">
             <aside
               aria-labelledby="takeaways-heading"
-              className="rounded-2xl border border-brand-gold/30 bg-brand-gold/10 p-5"
+              className="max-w-3xl rounded-2xl border border-brand-cream/10 bg-brand-navy-2 p-6"
             >
               <h2
                 id="takeaways-heading"
-                className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-gold"
+                className="text-lg font-medium text-brand-cream"
               >
                 Key takeaways
               </h2>
-              <ul className="mt-3 space-y-2 text-brand-cream/90">
+              <ul className="mt-4 space-y-3 text-brand-cream/90">
                 {post.keyTakeaways.map((t) => (
                   <li key={t} className="flex gap-3">
-                    <span aria-hidden="true" className="text-brand-gold">
-                      ✓
-                    </span>
+                    <Check
+                      size={18}
+                      weight="bold"
+                      aria-hidden="true"
+                      className="mt-1 shrink-0 text-brand-gold"
+                    />
                     <span>{t}</span>
                   </li>
                 ))}
@@ -163,21 +172,21 @@ export default async function ArticlePage({ params }: Props) {
             <ArticleBody body={post.body} />
           </div>
 
-          <aside className="lg:sticky lg:top-24 lg:self-start">
+          <aside className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
             {headings.length > 0 && (
               <nav
                 aria-label="In this guide"
-                className="rounded-2xl border border-white/10 bg-white/5 p-5"
+                className="border-t border-brand-cream/10 pt-5"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">
+                <p className="text-sm font-medium text-brand-cream">
                   In this guide
                 </p>
-                <ol className="mt-3 space-y-2 text-sm">
+                <ol className="mt-3 space-y-3 text-sm">
                   {headings.map((h) => (
                     <li key={h.id}>
                       <a
                         href={`#${h.id}`}
-                        className="text-brand-cream/80 transition hover:text-brand-gold"
+                        className="text-brand-cream/75 transition-colors hover:text-brand-gold"
                       >
                         {h.text}
                       </a>
@@ -186,13 +195,14 @@ export default async function ArticlePage({ params }: Props) {
                 </ol>
               </nav>
             )}
-            <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-5">
-              <p className="font-semibold text-white">A project in mind?</p>
-              <p className="mt-1 text-sm text-brand-cream/70">
+            <div className="mt-8 border-t border-brand-cream/10 pt-5">
+              <p className="font-medium text-brand-cream">A project in mind?</p>
+              <p className="mt-1 text-sm text-brand-cream/75">
                 Get advice for your home in London and the surrounding area.
               </p>
-              <Link href={service.page} className="mt-3 block text-sm link-gold">
-                See the service page →
+              <Link href={service.page} className="link-quiet mt-4">
+                See the service page
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </aside>
@@ -204,20 +214,18 @@ export default async function ArticlePage({ params }: Props) {
       {related.length > 0 && (
         <section
           aria-labelledby="related-heading"
-          className="mx-auto w-full max-w-6xl px-6 pb-14"
+          className="shell pb-16 lg:pb-24"
         >
           <div className="flex items-end justify-between gap-4">
-            <h2
-              id="related-heading"
-              className="text-2xl font-semibold text-brand-gold"
-            >
+            <h2 id="related-heading" className="h-section">
               Keep reading
             </h2>
-            <Link href="/blog" className="text-sm link-gold">
-              All guides →
+            <Link href="/blog" className="link-quiet">
+              All guides
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
               <ArticleCard key={p.slug} post={p} heading="h3" />
             ))}

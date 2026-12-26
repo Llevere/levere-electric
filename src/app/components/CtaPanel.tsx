@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/ssr";
 import BookNowButton from "./BookNowButton";
 import CallButton from "./CallButton";
 import { AREAS_TEXT, BUSINESS, JOBBER, LICENCE_LABEL } from "@/lib/site";
@@ -20,31 +21,32 @@ export default function CtaPanel({
   secondary,
 }: Props) {
   return (
-    <section
-      aria-labelledby="cta-heading"
-      className="mx-auto w-full max-w-4xl px-6 pb-14"
-    >
-      <div className="rounded-2xl border border-brand-gold/30 bg-brand-gold/10 px-6 py-7 md:px-8">
-        <h2
-          id="cta-heading"
-          className="text-xl font-semibold text-white md:text-2xl"
-        >
-          {title}
-        </h2>
-        <p className="mt-2 max-w-2xl text-brand-cream/85">{text}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <BookNowButton href={href} label={label} />
-          <CallButton />
+    <section aria-labelledby="cta-heading" className="shell pb-16 lg:pb-24">
+      <div className="grid gap-8 rounded-2xl border border-brand-cream/10 bg-brand-navy-2 p-6 md:p-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <div className="lg:col-span-7">
+          <h2 id="cta-heading" className="h-section">
+            {title}
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-brand-cream/80">
+            {text}
+          </p>
+        </div>
+        <div className="lg:col-span-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <BookNowButton href={href} label={label} />
+            <CallButton />
+          </div>
           {secondary && (
-            <Link href={secondary.href} className="link-gold text-sm">
+            <Link href={secondary.href} className="link-quiet mt-5">
               {secondary.label}
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           )}
+          <p className="mt-5 text-sm text-brand-cream/65">
+            ESA licensed ({LICENCE_LABEL}) and fully insured. Serving{" "}
+            {AREAS_TEXT} and the surrounding area.
+          </p>
         </div>
-        <p className="mt-4 text-xs text-brand-cream/60">
-          ESA licensed ({LICENCE_LABEL}) and fully insured. Serving{" "}
-          {AREAS_TEXT} and the surrounding area.
-        </p>
       </div>
     </section>
   );

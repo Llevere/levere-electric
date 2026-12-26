@@ -120,9 +120,13 @@ export default function RootLayout({
 }>) {
   return (
     // SHOW_BAR_SCRIPT may add an attribute here before React starts.
-    <html lang="en-CA" suppressHydrationWarning>
+    <html
+      lang="en-CA"
+      className={geistSans.variable}
+      suppressHydrationWarning
+    >
       <body
-        className={`${geistSans.variable} antialiased min-h-dvh bg-brand-navy text-brand-cream`}
+        className="antialiased min-h-dvh bg-brand-navy font-sans text-brand-cream"
       >
         {TRACKING_ENABLED && (
           <script dangerouslySetInnerHTML={{ __html: SHOW_BAR_SCRIPT }} />

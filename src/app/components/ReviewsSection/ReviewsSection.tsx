@@ -1,5 +1,6 @@
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
+import SectionHeader from "@/components/SectionHeader";
 import { REVIEWS } from "./reviews";
-import ReviewCard from "./ReviewCard";
 import { StarIcon, GoogleIcon } from "./icons";
 import { BUSINESS } from "@/lib/site";
 
@@ -16,56 +17,90 @@ function formatMonth(dateString: string): string {
   });
 }
 
-export default function ReviewsSection() {
+type Review = (typeof REVIEWS)[number];
+
+/** One review, shown in full. `featured` sets the larger type of the lead review. */
+function ReviewFigure({
+  review,
+  featured = false,
+}: {
+  review: Review;
+  featured?: boolean;
+}) {
   return (
-    <section className="relative bg-brand-navy">
-      <div className="relative mx-auto max-w-7xl px-6 py-16">
-        <div className="text-center">
-          <h2 className="text-4xl font-semibold text-brand-gold">
-            What Our Customers Say
-          </h2>
-          <div className="mx-auto mt-3 h-0.5 w-14 rounded-full bg-brand-gold/70" />
-          <p className="mt-3 text-sm text-brand-cream/80">
-            A few of the reviews homeowners in London and area have left on
-            Google.
-          </p>
+    <figure
+      className={`flex h-full flex-col rounded-2xl border border-brand-cream/10 bg-brand-navy-2 ${
+        featured ? "p-6 lg:p-10" : "p-6"
+      }`}
+    >
+      <div
+        className="flex gap-0.5"
+        role="img"
+        aria-label={`${review.rating} out of 5 stars`}
+      >
+        {Array.from({ length: 5 }, (_, i) => (
+          <StarIcon key={i} filled={i < review.rating} />
+        ))}
+      </div>
+      <blockquote
+        className={`mt-4 whitespace-pre-line text-brand-cream/90 ${
+          featured
+            ? "text-lg leading-relaxed lg:text-xl lg:leading-relaxed"
+            : "text-sm leading-relaxed"
+        }`}
+      >
+        {review.text}
+      </blockquote>
+      <figcaption className="mt-auto flex items-center justify-between gap-4 pt-6">
+        <div>
+          <div className="font-medium text-brand-cream">{review.name}</div>
+          <div className="text-sm text-brand-cream/65">
+            {formatMonth(review.date)}
+          </div>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {REVIEWS.map((review) => (
-            <ReviewCard key={review.name} text={review.text}>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-gold/20 text-sm font-semibold text-brand-gold">
-                    {review.name[0]}
-                  </div>
-                  <div>
-                    <div className="font-medium text-brand-cream">
-                      {review.name}
-                    </div>
-                    <div className="text-xs text-brand-cream/60">
-                      {formatMonth(review.date)}
-                    </div>
-                  </div>
-                </div>
-                <GoogleIcon />
-              </div>
-              <div className="mt-3 flex gap-0.5">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <StarIcon key={i} filled={i < review.rating} />
-                ))}
-              </div>
-            </ReviewCard>
-          ))}
-        </div>
-        <div className="mt-8 text-center">
-          <a
-            href={BUSINESS.googleUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-brand-gold hover:text-brand-gold-3 underline underline-offset-4"
-          >
-            Read all of our reviews on Google
-          </a>
+        <GoogleIcon />
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function ReviewsSection() {
+  // The longest review leads; the rest sit beside it.
+  const [lead, ...rest] = [...REVIEWS].sort(
+    (a, b) => b.text.length - a.text.length,
+  );
+
+  return (
+    <section
+      aria-labelledby="reviews-heading"
+      className="border-t border-brand-cream/10"
+    >
+      <div className="shell section-y">
+        <SectionHeader
+          id="reviews-heading"
+          title="What our customers say"
+          intro="A few of the reviews homeowners in London and area have left on Google."
+          action={
+            <a
+              href={BUSINESS.googleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-quiet"
+            >
+              Read all of our reviews on Google
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          }
+        />
+        <div className="mt-10 grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <ReviewFigure review={lead} featured />
+          </div>
+          <div className="grid gap-6 lg:col-span-5">
+            {rest.map((review) => (
+              <ReviewFigure key={review.name} review={review} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

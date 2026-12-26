@@ -92,7 +92,7 @@ export default function PrivacyBar() {
             key={choice}
             type="button"
             onClick={() => choose(choice)}
-            className="flex-1 cursor-pointer whitespace-nowrap rounded-md border border-brand-gold px-5 py-2.5 text-sm font-semibold text-brand-gold transition hover:bg-brand-gold/10"
+            className="btn btn-secondary flex-1"
           >
             {label}
           </button>

@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { Check } from "@phosphor-icons/react/ssr";
+import SectionHeader from "@/components/SectionHeader";
 import { PACKAGES, PackageKey } from "../data";
 import useLocalStorageState from "../hook/useLocalStorageState";
 import PackageCardMobile from "./PackageCardMobile";
 import { JOBBER } from "@/lib/site";
+
+// The tier most homes end up with; it gets the one highlighted button.
+const MOST_COMMON: PackageKey = "extended";
 
 export default function PackagesSection() {
   const [selectedTier, setSelectedTier] = useLocalStorageState<PackageKey>(
@@ -13,76 +18,72 @@ export default function PackagesSection() {
   );
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 pb-14">
-      <div className="pt-2">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight md:text-4xl">
-              EV Charger Installation Packages
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-white/75 md:text-base">
-              Transparent tiers based on distance, wall type, and panel
-              capacity. Final pricing is confirmed after a quick panel photo +
-              site details.
-            </p>
-          </div>
-
-          <div className="flex gap-2">
-            <Link
-              target="_blank"
-                rel="noopener noreferrer"
-              href={JOBBER.ev}
-              className="inline-flex items-center justify-center rounded-xl bg-brand-gold px-4 py-2 text-sm font-semibold text-brand-navy transition hover:brightness-110"
-            >
-              Request a Quote
-            </Link>
-          </div>
-        </div>
+    <section
+      aria-labelledby="packages-heading"
+      className="border-t border-brand-cream/10"
+    >
+      <div className="shell section-y">
+        <SectionHeader
+          id="packages-heading"
+          title="EV charger installation packages"
+          intro="Transparent tiers based on distance, wall type, and panel capacity. Final pricing is confirmed after a quick panel photo and site details."
+        />
 
         {/** Desktop */}
-        <div className="mt-8 hidden gap-5 md:grid md:grid-cols-3">
-          {PACKAGES.map((p) => (
-            <div
-              key={p.key}
-              className="flex h-full flex-col rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur"
-            >
-              <div>
-                <div className="text-base font-semibold">{p.title}</div>
-                <div className="mt-2 text-xl font-semibold text-brand-gold">
+        <div className="mt-10 hidden gap-6 md:grid md:grid-cols-3">
+          {PACKAGES.map((p) => {
+            const common = p.key === MOST_COMMON;
+            return (
+              <div
+                key={p.key}
+                className={`flex h-full flex-col rounded-2xl border bg-brand-navy-2 p-6 lg:p-8 ${
+                  common ? "border-brand-gold/50" : "border-brand-cream/10"
+                }`}
+              >
+                <h3 className="text-base font-medium text-brand-cream">
+                  {p.title}
+                </h3>
+                <p className="mt-3 text-2xl font-medium leading-tight tracking-tight tabular-nums text-brand-gold lg:text-3xl">
                   {p.price}
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-white/75">
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-brand-cream/75">
                   {p.note}
                 </p>
 
-                <div className="mt-5 space-y-2 text-sm text-white/80">
+                <ul className="mt-6 border-t border-brand-cream/10 text-sm text-brand-cream/85">
                   {p.bullets.map((b) => (
-                    <div key={b} className="flex items-start gap-3">
-                      <span className="mt-1 inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-brand-gold/15 text-brand-gold">
-                        ✓
-                      </span>
+                    <li
+                      key={b}
+                      className="flex items-start gap-3 border-b border-brand-cream/10 py-3"
+                    >
+                      <Check
+                        size={16}
+                        weight="bold"
+                        aria-hidden="true"
+                        className="mt-0.5 shrink-0 text-brand-gold"
+                      />
                       <span className="leading-relaxed">{b}</span>
-                    </div>
+                    </li>
                   ))}
+                </ul>
+
+                <div className="mt-auto pt-8">
+                  <Link
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={JOBBER.ev}
+                    className={`btn w-full ${common ? "btn-primary" : "btn-secondary"}`}
+                  >
+                    {p.cta}
+                  </Link>
                 </div>
               </div>
-
-              <div className="mt-auto pt-6">
-                <Link
-                  target="_blank"
-                rel="noopener noreferrer"
-                  href={JOBBER.ev}
-                  className="inline-flex w-full items-center justify-center rounded-xl border border-white/15 bg-black/20 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
-                >
-                  {p.cta}
-                </Link>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/** Mobile */}
-        <div className="mt-6 md:hidden">
+        <div className="mt-8 md:hidden">
           <PackageCardMobile
             selectedKey={selectedTier}
             onSelect={setSelectedTier}

@@ -7,44 +7,33 @@ type Props = {
   intro?: string;
   items: readonly FAQ[];
   id?: string;
-  /** Use the EV page's wider 6xl container. */
-  wide?: boolean;
 };
 
 /** FAQ accordion plus matching FAQPage structured data. */
-export default function FAQSection({
-  title,
-  intro,
-  items,
-  id = "faq",
-  wide = false,
-}: Props) {
+export default function FAQSection({ title, intro, items, id = "faq" }: Props) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={
-        wide
-          ? "mx-auto w-full max-w-6xl px-4 pb-14"
-          : "mx-auto w-full max-w-4xl px-6 py-12"
-      }
+      className="scroll-mt-24 border-t border-brand-cream/10"
     >
       <JsonLd data={faqJsonLd(items)} />
-      <h2
-        id={`${id}-heading`}
-        className="text-2xl font-semibold tracking-tight text-brand-gold md:text-3xl"
-      >
-        {title}
-      </h2>
-      {intro && (
-        <p className="mt-2 max-w-2xl text-sm text-brand-cream/75 md:text-base">
-          {intro}
-        </p>
-      )}
-      <div className="mt-6 grid gap-3">
-        {items.map((f) => (
-          <FAQItem key={f.q} {...f} />
-        ))}
+      <div className="shell section-y grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <h2 id={`${id}-heading`} className="h-section">
+            {title}
+          </h2>
+          {intro && (
+            <p className="mt-3 text-base leading-relaxed text-brand-cream/75">
+              {intro}
+            </p>
+          )}
+        </div>
+        <div className="border-t border-brand-cream/10 lg:col-span-8">
+          {items.map((f) => (
+            <FAQItem key={f.q} {...f} />
+          ))}
+        </div>
       </div>
     </section>
   );

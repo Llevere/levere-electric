@@ -1,9 +1,11 @@
 "use client";
 
+import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
 import SkeletonImage from "@/components/SkeletonImage";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 
-type Props = { heroImages: string[] };
+export type Slide = { src: string; alt: string };
+type Props = { slides: Slide[] };
 
 type SlideState = {
   index: number;
@@ -36,8 +38,8 @@ function makeReducer(total: number) {
   };
 }
 
-export default function HeroGalleryClient({ heroImages }: Props) {
-  const total = heroImages.length;
+export default function HeroGalleryClient({ slides }: Props) {
+  const total = slides.length;
 
   const [{ index, mounted }, dispatch] = useReducer(
     makeReducer(total),
@@ -85,6 +87,8 @@ export default function HeroGalleryClient({ heroImages }: Props) {
 
   useEffect(() => {
     if (isHovering || paused || total <= 1) return;
+    // No auto-advance for people who ask for less motion.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const id = window.setInterval(() => {
       dispatch({ type: "next" });
@@ -116,35 +120,32 @@ export default function HeroGalleryClient({ heroImages }: Props) {
 
   return (
     <div
-      className="group relative h-full w-full overflow-hidden rounded-xl 
-      border border-brand-gold/25 bg-brand-navy-2/40 shadow-[0_0_0_1px_rgba(226,192,81,0.15),0_10px_40px_rgba(0,0,0,0.35)]
-      transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(226,192,81,0.35),0_12px_60px_rgba(226,192,81,0.08)]"
+      className="group relative w-full overflow-hidden rounded-2xl border border-brand-cream/10 bg-brand-navy-2"
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
       <div className="relative aspect-4/3 w-full">
-        {heroImages.map((src, i) => (
+        {slides.map(({ src, alt }, i) => (
           <div
             key={src}
-            className={`absolute inset-0 transition-opacity duration-700 ease-[cubic-bezier(.2,.8,.2,1)]
+            aria-hidden={i !== index}
+            className={`absolute inset-0 transition-opacity duration-500 ease-out-soft
               ${i === index ? "opacity-100" : "opacity-0"}`}
           >
             {mounted.has(i) && (
               <SkeletonImage
                 src={src}
-                alt={`Levere Electric project photo ${i + 1}: residential electrical work in London, Ontario`}
+                alt={alt}
                 fill
                 quality={75}
                 priority={i === 0}
                 fetchPriority={i === 0 ? "high" : "low"}
-                sizes="(min-width: 1024px) 592px, calc(100vw - 48px)"
-                className={`object-cover transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)]
-                  ${i === index ? "scale-[1.02]" : "scale-100"}`}
+                sizes="(min-width: 1440px) 664px, (min-width: 1024px) 46vw, calc(100vw - 48px)"
+                className="object-cover"
               />
             )}
-            <div className="absolute inset-0 bg-linear-to-t from-black/25 via-black/0 to-black/10" />
           </div>
         ))}
       </div>
@@ -155,33 +156,23 @@ export default function HeroGalleryClient({ heroImages }: Props) {
             type="button"
             aria-label="Previous image"
             onClick={prev}
-            className={[
-              "cursor-pointer absolute left-3 top-1/2 -translate-y-1/2 rounded-full",
-              "bg-brand-navy/65 px-3 py-2 text-brand-cream border border-brand-cream/15",
-              "opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200",
-              "hover:bg-brand-navy/85",
-            ].join(" ")}
+            className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-brand-cream/15 bg-brand-navy/70 text-brand-cream opacity-100 transition-[opacity,background-color] duration-200 hover:bg-brand-navy lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
           >
-            ‹
+            <CaretLeft size={18} aria-hidden="true" />
           </button>
 
           <button
             type="button"
             aria-label="Next image"
             onClick={next}
-            className={[
-              "cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 rounded-full",
-              "bg-brand-navy/65 px-3 py-2 text-brand-cream border border-brand-cream/15",
-              "opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200",
-              "hover:bg-brand-navy/85",
-            ].join(" ")}
+            className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-brand-cream/15 bg-brand-navy/70 text-brand-cream opacity-100 transition-[opacity,background-color] duration-200 hover:bg-brand-navy lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
           >
-            ›
+            <CaretRight size={18} aria-hidden="true" />
           </button>
 
           {total <= 6 ? (
-            <div className="absolute bottom-1 left-1/2 flex -translate-x-1/2 gap-1">
-              {heroImages.map((_, i) => (
+            <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 rounded-full bg-brand-navy/70 px-1">
+              {slides.map((_, i) => (
                 <button
                   key={i}
                   type="button"
@@ -194,7 +185,7 @@ export default function HeroGalleryClient({ heroImages }: Props) {
                 >
                   <span
                     className={[
-                      "block h-2 w-2 rounded-full transition",
+                      "block h-2 w-2 rounded-full transition-colors",
                       i === index
                         ? "bg-brand-gold"
                         : "bg-brand-cream/35 hover:bg-brand-cream/70",
@@ -204,7 +195,7 @@ export default function HeroGalleryClient({ heroImages }: Props) {
               ))}
             </div>
           ) : (
-            <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-navy/65 border border-brand-cream/15 px-3 py-1 text-xs text-brand-cream tabular-nums">
+            <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-brand-cream/15 bg-brand-navy/70 px-3 py-1 text-xs text-brand-cream tabular-nums">
               {index + 1} / {total}
             </span>
           )}

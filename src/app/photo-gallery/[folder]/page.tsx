@@ -51,7 +51,7 @@ export default async function FolderGalleryPage({ params }: Props) {
 
   return (
     // Fills the viewport under the navbar; only the photo grid scrolls.
-    <section className="mx-auto flex h-[calc(100dvh-5rem)] w-full max-w-6xl flex-col px-6 pb-6 pt-8">
+    <section className="shell flex h-[calc(100dvh-5rem)] flex-col pb-6 pt-8">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -66,9 +66,7 @@ export default async function FolderGalleryPage({ params }: Props) {
       <div className="mb-5 flex shrink-0 flex-col items-start gap-3 md:relative md:flex-row md:items-center md:justify-center">
         <Link
           href="/photo-gallery"
-          className="cursor-pointer flex items-center gap-1.5 rounded-md border border-white/15
-                     px-3 py-1.5 text-sm text-white/70 transition hover:border-brand-gold hover:text-brand-gold
-                     md:absolute md:left-0"
+          className="btn btn-sm btn-secondary md:absolute md:left-0"
         >
           <svg
             className="h-4 w-4"
@@ -86,7 +84,7 @@ export default async function FolderGalleryPage({ params }: Props) {
           </svg>
           Gallery
         </Link>
-        <h1 className="self-center text-2xl font-semibold text-white">{label}</h1>
+        <h1 className="self-center text-3xl font-medium tracking-tight text-brand-cream">{label}</h1>
       </div>
       <p className="mx-auto mb-5 max-w-2xl shrink-0 text-center text-sm text-brand-cream/75">
         {FOLDER_DESCRIPTIONS[folder]}
@@ -94,13 +92,13 @@ export default async function FolderGalleryPage({ params }: Props) {
           <>
             {" "}
             <Link href={service.href} className="link-gold">
-              About {service.label.toLowerCase()} →
+              About {service.label.toLowerCase()}
             </Link>
           </>
         )}
       </p>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-brand-navy-2/30 p-3 pr-2">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-2xl border border-brand-cream/10 bg-brand-navy-2/40 p-3 pr-2">
         <GalleryGrid images={serialized} altBase={FOLDER_ALT[folder]} />
       </div>
     </section>
