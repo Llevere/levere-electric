@@ -24,6 +24,7 @@ export default function NavLinks() {
               // Underline marks the current page; it fades in on hover too.
               "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand-gold after:transition-opacity",
               item.desktopFromLg ? "hidden lg:inline-block" : "",
+              item.desktopFromXl ? "hidden xl:inline-block" : "",
               active
                 ? "text-brand-cream after:opacity-100"
                 : "text-brand-cream/75 after:opacity-0 hover:text-brand-cream hover:after:opacity-40",

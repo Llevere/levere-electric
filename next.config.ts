@@ -77,6 +77,16 @@ const nextConfig: NextConfig = {
         destination: "/ev-charger-installation",
         permanent: true,
       },
+      {
+        source: "/service/electrical-repairs-troubleshooting",
+        destination: "/electrical-repairs",
+        permanent: true,
+      },
+      {
+        source: "/service/lighting-installs",
+        destination: "/lighting-installation",
+        permanent: true,
+      },
       { source: "/service/:slug*", destination: "/services", permanent: true },
       { source: "/contact", destination: "/book", permanent: true },
       // Old Jobber contact pages (e.g. /contact-8) still get visits.

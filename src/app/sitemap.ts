@@ -43,6 +43,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...[
+      "/electrical-repairs",
+      "/lighting-installation",
+      "/hot-tub-pool-wiring",
+      "/aluminum-wiring",
+    ].map((path) => ({
+      url: `${SITE_URL}${path}`,
+      lastModified: CONTENT_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${SITE_URL}/services`,
       lastModified: CONTENT_UPDATED,

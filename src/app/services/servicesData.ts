@@ -33,10 +33,10 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     key: "kitchen.jpg",
-    title: "Lighting & Renovation Wiring",
+    title: "Lighting & Pot Lights",
     description:
       "Pot lights, fixtures, receptacles and the wiring behind your renovation. Plan the electrical work before the walls are closed.",
-    href: "/book",
+    href: "/lighting-installation",
     quote: JOBBER.general,
     duration: "1 hr+",
     estimate: "Call for estimate",
@@ -45,10 +45,27 @@ export const SERVICES: ServiceItem[] = [
     key: "residential-repair.jpg",
     title: "Home Electrical Repairs",
     description:
-      "Troubleshooting, tripping breakers, receptacle repairs, aluminum-wiring pigtails and the everyday electrical work that keeps a home safe.",
-    href: "/book",
+      "Troubleshooting, tripping breakers, receptacle repairs and the everyday electrical work that keeps a home safe.",
+    href: "/electrical-repairs",
     quote: JOBBER.general,
     duration: "1 hr",
+    estimate: "Call for estimate",
+  },
+  {
+    key: "IMG_20190619_170148.jpg",
+    title: "Hot Tub & Pool Wiring",
+    description:
+      "Dedicated circuits, GFCI protection, bonding and equipment wiring for hot tubs, swim spas and pools. ESA permit included.",
+    href: "/hot-tub-pool-wiring",
+    quote: JOBBER.general,
+    estimate: "Call for estimate",
+  },
+  {
+    title: "Aluminum Wiring Repair",
+    description:
+      "Aluminum wiring checks, copper pigtails and approved devices for homes from the mid-1960s to late 1970s, including insurance requests.",
+    href: "/aluminum-wiring",
+    quote: JOBBER.general,
     estimate: "Call for estimate",
   },
   {

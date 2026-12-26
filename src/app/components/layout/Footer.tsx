@@ -8,6 +8,10 @@ const SERVICE_LINKS = [
   { label: "EV Charger Installation", href: "/ev-charger-installation" },
   { label: "Panel & Service Upgrades", href: "/panel-service-upgrades" },
   { label: "Smart Homes & Lutron Lighting", href: "/smart-home-lighting" },
+  { label: "Electrical Repairs", href: "/electrical-repairs" },
+  { label: "Lighting & Pot Lights", href: "/lighting-installation" },
+  { label: "Hot Tub & Pool Wiring", href: "/hot-tub-pool-wiring" },
+  { label: "Aluminum Wiring", href: "/aluminum-wiring" },
   { label: "Home Networking & UniFi", href: "/home-networking" },
   { label: "All Electrical Services", href: "/services" },
 ] as const;

@@ -21,11 +21,12 @@ export const metadata: Metadata = pageMetadata(
 );
 
 export default async function Services() {
-  const [home, services] = await Promise.all([
+  const [home, services, pool] = await Promise.all([
     getImagesByFileName("home/"),
     getImagesByFileName("services/"),
+    getImagesByFileName("gallery/pool/"),
   ]);
-  const images = new Map([...home, ...services]);
+  const images = new Map([...home, ...services, ...pool]);
 
   const items = SERVICES.map((item) => ({
     title: item.title,

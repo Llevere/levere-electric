@@ -45,7 +45,8 @@ export const FOLDER_ALT: Record<GalleryFolders, string> = {
 export const FOLDER_SERVICE: Partial<Record<GalleryFolders, { label: string; href: string }>> = {
   [GalleryFolders.EVCharging]: { label: "EV charger installation", href: "/ev-charger-installation" },
   [GalleryFolders.Panel]: { label: "Panel & service upgrades", href: "/panel-service-upgrades" },
-  [GalleryFolders.Lighting]: { label: "Smart homes & lighting", href: "/smart-home-lighting" },
+  [GalleryFolders.Lighting]: { label: "Lighting installation", href: "/lighting-installation" },
+  [GalleryFolders.Pool]: { label: "Hot tub and pool wiring", href: "/hot-tub-pool-wiring" },
 };
 
 const folderValues = new Set<string>(Object.values(GalleryFolders));

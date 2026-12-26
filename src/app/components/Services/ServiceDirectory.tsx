@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, WifiHigh } from "@phosphor-icons/react/ssr";
+import { ArrowRight, Lightning, WifiHigh } from "@phosphor-icons/react/ssr";
 import SkeletonImage from "@/components/SkeletonImage";
 
 export type DirectoryItem = {
@@ -61,7 +61,11 @@ export default function ServiceDirectory({
                   aria-hidden="true"
                   className="flex h-full items-center justify-center text-brand-cream/55"
                 >
-                  <WifiHigh size={40} />
+                  {item.href === "/home-networking" ? (
+                    <WifiHigh size={40} />
+                  ) : (
+                    <Lightning size={40} />
+                  )}
                 </div>
               )}
             </div>
