@@ -115,9 +115,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-CA">
+    <html lang="en-CA" className={geistSans.variable}>
       <body
-        className={`${geistSans.variable} antialiased min-h-dvh bg-brand-navy text-brand-cream`}
+        className="antialiased min-h-dvh bg-brand-navy font-sans text-brand-cream"
       >
         <a className="skip-link" href="#main-content">
           Skip to content

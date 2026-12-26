@@ -13,8 +13,9 @@ import JsonLd from "@/components/JsonLd";
 import ServiceHero from "@/components/service/ServiceHero";
 import {
   BenefitGrid,
-  CheckList,
+  CheckColumns,
   RelatedLinks,
+  SplitSection,
   StepList,
 } from "@/components/service/ServiceSections";
 import FAQSection from "@/components/FAQ/FAQSection";
@@ -142,35 +143,32 @@ export default async function PanelServiceUpgrades() {
         }
       />
 
-      <section className="mx-auto w-full max-w-4xl px-6 py-10">
-        <h2 className="text-2xl font-semibold text-brand-gold">
-          Panel replacement or service upgrade?
-        </h2>
-        <p className="mt-4 text-brand-cream/85">
-          A <strong className="text-white">panel replacement</strong> changes
+      <SplitSection title="Panel replacement or service upgrade?">
+        <p className="max-w-3xl text-lg leading-relaxed text-brand-cream/85">
+          A <strong className="font-medium text-brand-cream">panel replacement</strong> changes
           the equipment that distributes power to the circuits in your home. A{" "}
-          <strong className="text-white">service upgrade</strong> increases the
+          <strong className="font-medium text-brand-cream">service upgrade</strong> increases the
           capacity supplied to the home and can involve the meter base, service
           conductors and the utility. They often happen together, but they
           answer different questions. We look at your existing equipment and
           electrical demand, then explain whether you need a replacement, a
           larger service or neither.
         </p>
-        <p className="mt-4 text-brand-cream/75">
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-cream/75">
           Not every EV charger needs a bigger service. Many 100A homes can run a
           40A charger safely once the numbers are checked. If the load
           calculation says you are fine, we will tell you.
         </p>
-      </section>
+      </SplitSection>
 
-      <CheckList
-        title="When a panel or service upgrade makes sense"
-        items={SIGNS}
+      <CheckColumns
+        lists={[
+          { title: "When an upgrade makes sense", items: SIGNS },
+          { title: "What is included", items: INCLUDED },
+        ]}
       />
 
       <BenefitGrid title="A plan built around your home" items={BENEFITS} />
-
-      <CheckList title="What is included" items={INCLUDED} />
 
       <StepList title="How it works" steps={STEPS} />
 

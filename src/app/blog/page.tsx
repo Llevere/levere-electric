@@ -39,15 +39,15 @@ export default async function BlogIndex() {
           })),
         }}
       />
-      <section className="mx-auto w-full max-w-6xl px-6 pt-8 pb-14">
+      <section className="shell pt-8 pb-16 lg:pb-24">
         <Breadcrumbs items={[{ label: "Guides", href: "/blog" }]} />
-        <div className="mt-6 max-w-3xl">
+        <div className="mt-8 max-w-3xl">
           <p className="eyebrow">Homeowner guides</p>
-          <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h1 className="mt-3 text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-brand-cream sm:text-5xl xl:text-6xl">
             Good questions.{" "}
             <span className="text-brand-gold">Clear answers.</span>
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-brand-cream/85">
+          <p className="mt-6 text-lg leading-relaxed text-brand-cream/80">
             Understand your options before your next home project. Practical
             advice on EV charging, panel upgrades, Lutron smart lighting and a
             better-connected home, written by {BUSINESS.owner}, a licensed
@@ -60,7 +60,7 @@ export default async function BlogIndex() {
             <Link
               key={c}
               href={CATEGORY_SERVICE[c].page}
-              className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-brand-cream/80 transition hover:border-brand-gold/50 hover:text-brand-gold"
+              className="rounded-lg border border-brand-cream/15 px-3 py-2 text-sm text-brand-cream/80 transition-colors hover:border-brand-cream/35 hover:text-brand-cream"
             >
               {c}
               <span className="sr-only"> service page</span>

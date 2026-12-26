@@ -6,6 +6,7 @@ import NavbarLogo from "./NavbarLogo";
 import NavLinks from "./NavLinks";
 import MobileMenu from "./MobileMenu";
 import BookNowButton from "../BookNowButton";
+import { ArrowUpRight } from "@phosphor-icons/react/ssr";
 import { JOBBER } from "@/lib/site";
 
 export default function Navbar() {
@@ -31,28 +32,29 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed left-0 top-0 z-50 w-full bg-brand-navy">
-        <div className="mx-auto flex h-20 w-full max-w-screen-2xl items-center px-6">
+      <header className="fixed left-0 top-0 z-50 w-full border-b border-brand-cream/10 bg-brand-navy">
+        <div className="shell flex h-20 items-center">
           <div className="shrink-0">
             <NavbarLogo />
           </div>
 
-          <div className="flex flex-1 justify-center px-6 h-full text-center">
+          <div className="flex flex-1 justify-center px-6">
             <NavLinks />
           </div>
 
           <div className="flex shrink-0 items-center gap-3">
-            <div className="hidden md:flex items-center gap-2">
+            <div className="hidden items-center gap-5 md:flex">
+              {/* Existing customers only, so it stays a quiet link. */}
               <Link
                 href={JOBBER.clientHub}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cursor-pointer inline-flex items-center justify-center rounded-md bg-[#00B241] px-5 py-2
-                  text-sm font-semibold text-black hover:bg-[#00a03a] active:bg-[#008f33] transition-colors"
+                className="inline-flex items-center gap-1 text-sm font-medium text-brand-cream/75 transition-colors hover:text-brand-cream"
               >
                 Client Hub
+                <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
-              <BookNowButton px="5" py="2" />
+              <BookNowButton size="sm" fullWidthOnMobile={false} />
             </div>
 
             <button
@@ -61,7 +63,7 @@ export default function Navbar() {
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((v) => !v)}
               className="md:hidden inline-flex items-center justify-center rounded-md p-2
-                text-brand-cream hover:bg-brand-cream/10 transition"
+                text-brand-cream hover:bg-brand-cream/10 transition-colors"
             >
               <div className="relative h-5 w-6">
                 <span

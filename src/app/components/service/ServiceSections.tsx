@@ -1,49 +1,137 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
+import { ArrowRight, Check } from "@phosphor-icons/react/ssr";
 
-export type Benefit = { title: string; text: string };
-
-/** Three numbered cards: "what working with us looks like" for this service. */
-export function BenefitGrid({
+/**
+ * The standard service-page section: the heading sits in a left column and
+ * the content beside it, so a wide window is used instead of left empty.
+ * On phones the two stack.
+ */
+export function SplitSection({
+  id,
   title,
   intro,
-  items,
+  children,
 }: {
+  id?: string;
   title: string;
   intro?: string;
-  items: readonly Benefit[];
+  children: ReactNode;
 }) {
   return (
-    <section className="mx-auto w-full max-w-6xl px-6 py-12">
-      <h2 className="text-2xl font-semibold tracking-tight text-brand-gold md:text-3xl">
-        {title}
-      </h2>
-      {intro && (
-        <p className="mt-2 max-w-2xl text-brand-cream/75">{intro}</p>
-      )}
-      <div className="mt-8 grid gap-5 md:grid-cols-3">
-        {items.map((b, i) => (
-          <article
-            key={b.title}
-            className="rounded-2xl border border-white/10 bg-white/5 p-6"
-          >
-            <span
-              aria-hidden="true"
-              className="text-sm font-semibold tracking-[0.14em] text-brand-gold"
-            >
-              0{i + 1}
-            </span>
-            <h3 className="mt-3 text-lg font-semibold text-white">{b.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-brand-cream/75">
-              {b.text}
+    <section id={id} className="scroll-mt-24 border-t border-brand-cream/10">
+      <div className="shell section-y grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-4">
+          <h2 className="h-section">{title}</h2>
+          {intro && (
+            <p className="mt-3 text-base leading-relaxed text-brand-cream/75">
+              {intro}
             </p>
-          </article>
-        ))}
+          )}
+        </div>
+        <div className="lg:col-span-8">{children}</div>
       </div>
     </section>
   );
 }
 
-/** Bulleted list with gold check marks, in a titled block. */
+export type Benefit = { title: string; text: string };
+
+/** Three numbered columns: "what working with us looks like" for this service. */
+export function BenefitGrid({
+  id,
+  eyebrow,
+  title,
+  intro,
+  items,
+  footer,
+}: {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  items: readonly Benefit[];
+  /** Optional link under the columns. */
+  footer?: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={id ? `${id}-heading` : undefined}
+      className="scroll-mt-24 border-t border-brand-cream/10"
+    >
+      <div className="shell section-y">
+        <div className="max-w-3xl">
+          {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
+          <h2 id={id ? `${id}-heading` : undefined} className="h-section">
+            {title}
+          </h2>
+          {intro && (
+            <p className="mt-3 text-base leading-relaxed text-brand-cream/75">
+              {intro}
+            </p>
+          )}
+        </div>
+        <ol className="mt-10 grid gap-x-10 md:grid-cols-3">
+          {items.map((b, i) => (
+            <li
+              key={b.title}
+              className="border-t border-brand-cream/10 py-6 md:pb-0"
+            >
+              <span
+                aria-hidden="true"
+                className="text-sm tabular-nums text-brand-gold"
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-3 text-xl font-medium text-brand-cream">
+                {b.title}
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-brand-cream/75">
+                {b.text}
+              </p>
+            </li>
+          ))}
+        </ol>
+        {footer && <div className="mt-8">{footer}</div>}
+      </div>
+    </section>
+  );
+}
+
+/** The list itself: check marks in one column, text in the next. */
+function Checks({
+  items,
+  columns = false,
+}: {
+  items: readonly string[];
+  columns?: boolean;
+}) {
+  return (
+    <ul
+      className={`grid gap-x-10 border-t border-brand-cream/10 ${
+        columns ? "md:grid-cols-2" : ""
+      }`}
+    >
+      {items.map((s) => (
+        <li
+          key={s}
+          className="flex gap-3 border-b border-brand-cream/10 py-4 text-base leading-relaxed text-brand-cream/85"
+        >
+          <Check
+            size={18}
+            weight="bold"
+            aria-hidden="true"
+            className="mt-1 shrink-0 text-brand-gold"
+          />
+          <span>{s}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Checked list in a titled section. */
 export function CheckList({
   title,
   intro,
@@ -54,22 +142,30 @@ export function CheckList({
   items: readonly string[];
 }) {
   return (
-    <section className="mx-auto w-full max-w-4xl px-6 py-10">
-      <h2 className="text-2xl font-semibold text-brand-gold">{title}</h2>
-      {intro && <p className="mt-2 text-brand-cream/75">{intro}</p>}
-      <ul className="mt-4 space-y-3 text-brand-cream/85">
-        {items.map((s) => (
-          <li key={s} className="flex gap-3">
-            <span
-              aria-hidden="true"
-              className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-gold/15 text-brand-gold"
-            >
-              ✓
-            </span>
-            <span>{s}</span>
-          </li>
+    <SplitSection title={title} intro={intro}>
+      <Checks items={items} columns />
+    </SplitSection>
+  );
+}
+
+/** Two checked lists side by side, each with its own heading. */
+export function CheckColumns({
+  lists,
+}: {
+  lists: readonly { title: string; items: readonly string[] }[];
+}) {
+  return (
+    <section className="border-t border-brand-cream/10">
+      <div className="shell section-y grid gap-12 lg:grid-cols-2 lg:gap-16">
+        {lists.map((l) => (
+          <div key={l.title}>
+            <h2 className="h-section">{l.title}</h2>
+            <div className="mt-8">
+              <Checks items={l.items} />
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
@@ -83,24 +179,29 @@ export function StepList({
   steps: readonly { title: string; text: string }[];
 }) {
   return (
-    <section className="mx-auto w-full max-w-4xl px-6 py-10">
-      <h2 className="text-2xl font-semibold text-brand-gold">{title}</h2>
-      <ol className="mt-5 space-y-4">
+    <SplitSection title={title}>
+      <ol className="grid gap-x-10 border-t border-brand-cream/10 md:grid-cols-2">
         {steps.map((s, i) => (
-          <li key={s.title} className="flex gap-4">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-gold/15 text-sm font-semibold text-brand-gold">
-              {i + 1}
+          <li
+            key={s.title}
+            className="flex gap-4 border-b border-brand-cream/10 py-5"
+          >
+            <span
+              aria-hidden="true"
+              className="pt-0.5 text-sm tabular-nums text-brand-gold"
+            >
+              {String(i + 1).padStart(2, "0")}
             </span>
             <div>
-              <h3 className="font-semibold text-white">{s.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-brand-cream/75">
+              <h3 className="text-lg font-medium text-brand-cream">{s.title}</h3>
+              <p className="mt-1 text-base leading-relaxed text-brand-cream/75">
                 {s.text}
               </p>
             </div>
           </li>
         ))}
       </ol>
-    </section>
+    </SplitSection>
   );
 }
 
@@ -113,20 +214,23 @@ export function RelatedLinks({
   return (
     <nav
       aria-label="Related pages"
-      className="mx-auto w-full max-w-4xl px-6 pb-10"
+      className="border-t border-brand-cream/10"
     >
-      <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-cream/60">
-        Related
-      </h2>
-      <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-        {links.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} className="link-gold">
-              {l.label} →
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="shell flex flex-col gap-4 py-8 md:flex-row md:items-baseline md:gap-10">
+        <h2 className="shrink-0 text-sm font-medium text-brand-cream/65">
+          Related
+        </h2>
+        <ul className="flex flex-wrap gap-x-8 gap-y-3">
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="link-quiet">
+                {l.label}
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 }

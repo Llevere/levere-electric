@@ -26,7 +26,7 @@ export default function MobileMenu({ open, onClose }: Props) {
                 onClick={onClose}
                 className={[
                     "fixed inset-0 top-20",
-                    "bg-black/60 backdrop-blur-[2px]",
+                    "bg-black/60",
                     "transition-opacity duration-200",
                     open ? "opacity-100" : "opacity-0",
                 ].join(" ")}
@@ -36,14 +36,13 @@ export default function MobileMenu({ open, onClose }: Props) {
                 onClick={(e) => e.stopPropagation()}
                 className={[
                     "relative w-full",
-                    "border-t border-brand-cream/10 bg-brand-navy/95 backdrop-blur",
-                    "shadow-[0_20px_40px_rgba(0,0,0,0.35)]",
+                    "border-b border-brand-cream/10 bg-brand-navy",
                     "origin-top",
                     "transition-[transform,opacity] duration-200 ease-out",
                     open ? "scale-y-100 opacity-100" : "scale-y-95 opacity-0",
                 ].join(" ")}
             >
-                <div className="mx-auto w-full max-w-screen-2xl px-6 py-5">
+                <div className="shell py-5">
                     <nav className="flex flex-col gap-2">
                         {[...NAV_ITEMS, ...MOBILE_EXTRA_ITEMS].map((item) => {
                             const active = isActive(pathname, item);
@@ -72,10 +71,9 @@ export default function MobileMenu({ open, onClose }: Props) {
                                 href="/book"
                                 onClick={onClose}
                                 tabIndex={open ? 0 : -1}
-                                className="inline-flex w-full items-center justify-center rounded-lg bg-brand-gold px-5 py-3
-                  text-sm font-semibold text-brand-navy hover:bg-brand-gold-3 active:bg-brand-gold-2 transition-colors"
+                                className="btn btn-primary w-full"
                             >
-                                Request a Quote
+                                Request a quote
                             </Link>
                         </div>
                     </nav>
