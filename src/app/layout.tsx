@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "./components/Nav/Navbar";
 import Footer from "./components/layout/Footer";
 import JsonLd from "./components/JsonLd";
+import BookingLabels from "./components/BookingLabels";
 import { Analytics } from "@vercel/analytics/next";
 import {
   AREAS_TEXT,
@@ -130,6 +131,7 @@ export default function RootLayout({
           </main>
           <Footer />
         </div>
+        <BookingLabels />
         <Analytics />
       </body>
     </html>
