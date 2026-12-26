@@ -348,9 +348,14 @@ body {
     }
 
     body::-webkit-scrollbar-track {
+        /* Whole pixels, as the footer itself is drawn (the 0.1px makes halves
+           round down, as they do there). The 1px stop continues
+           the footer's top border across the track. */
+        --edge: round(var(--footer-in-view) - 0.1px, 1px);
         background: linear-gradient(
             to top,
-            var(--color-brand-dark-navy) var(--footer-in-view),
+            var(--color-brand-dark-navy) calc(var(--edge) - 1px),
+            color-mix(in srgb, var(--color-brand-cream) 10%, var(--color-brand-dark-navy)) 0 var(--edge),
             transparent 0
         );
     }
