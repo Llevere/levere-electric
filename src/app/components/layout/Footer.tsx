@@ -53,7 +53,7 @@ function LinkColumn({
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-brand-cream/10 bg-brand-dark-navy [[data-privacy-bar]_&]:pb-44">
+    <footer className="w-full border-t border-brand-cream/10 bg-brand-dark-navy [[data-privacy-bar]_&]:pb-52">
       <div className="shell">
         <div className="grid gap-10 pt-12 pb-10 text-sm text-brand-cream/80 md:grid-cols-2 lg:grid-cols-4 lg:pt-16">
           <div>
