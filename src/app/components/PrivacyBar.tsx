@@ -82,7 +82,8 @@ export default function PrivacyBar() {
     >
       <p className="font-semibold">Can we use cookies?</p>
       <p className="mt-1 text-sm">
-        We use cookies to see how visitors use our site, so we can improve it.{" "}
+        We&apos;d like to use cookies to see how visitors use our site, so we can
+        improve it.{" "}
         <Link
           href="/privacy"
           className="font-medium underline underline-offset-4 focus-visible:outline-brand-navy"
