@@ -48,6 +48,11 @@ const securityHeaders = [
     : []),
 ];
 
+// Brandon's private numbers page (src/app/dashboard) has its own address.
+const onAnalyticsHost = [
+  { type: "host" as const, value: "analytics\\.levere-electric\\.ca" },
+];
+
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
@@ -66,10 +71,33 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      {
+        source: "/(.*)",
+        has: onAnalyticsHost,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", has: onAnalyticsHost, destination: "/dashboard" },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async redirects() {
     return [
+      // The analytics address has one page. Files (they contain a dot) still load.
+      {
+        source: "/:path((?!_next/|_vercel/|.*\\.).+)",
+        has: onAnalyticsHost,
+        destination: "/",
+        permanent: false,
+      },
       // /index is served as a 200 duplicate of the home page otherwise.
       { source: "/index", destination: "/", permanent: true },
       // Old Jobber Sites URLs that Google may still hold.

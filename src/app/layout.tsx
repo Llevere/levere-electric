@@ -6,6 +6,7 @@ import Footer from "./components/layout/Footer";
 import JsonLd from "./components/JsonLd";
 import BookingLabels from "./components/BookingLabels";
 import PrivacyBar from "./components/PrivacyBar";
+import SiteOnly from "./components/SiteOnly";
 import VisitorTracking from "./components/VisitorTracking";
 import { Analytics } from "@vercel/analytics/next";
 import {
@@ -129,23 +130,31 @@ export default function RootLayout({
         className="antialiased min-h-dvh bg-brand-navy font-sans text-brand-cream"
       >
         {TRACKING_ENABLED && (
-          <script dangerouslySetInnerHTML={{ __html: SHOW_BAR_SCRIPT }} />
+          <SiteOnly>
+            <script dangerouslySetInnerHTML={{ __html: SHOW_BAR_SCRIPT }} />
+          </SiteOnly>
         )}
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
         <JsonLd data={SITE_JSONLD} />
         <div className="min-h-dvh flex flex-col">
-          <Navbar />
-          {TRACKING_ENABLED && <PrivacyBar />}
+          <SiteOnly>
+            <Navbar />
+            {TRACKING_ENABLED && <PrivacyBar />}
+          </SiteOnly>
           <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
             {children}
           </main>
-          <Footer />
+          <SiteOnly>
+            <Footer />
+          </SiteOnly>
         </div>
-        <BookingLabels />
-        {TRACKING_ENABLED && <VisitorTracking />}
-        <Analytics />
+        <SiteOnly>
+          <BookingLabels />
+          {TRACKING_ENABLED && <VisitorTracking />}
+          <Analytics />
+        </SiteOnly>
       </body>
     </html>
   );
