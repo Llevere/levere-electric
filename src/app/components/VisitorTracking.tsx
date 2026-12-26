@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import {
   isAdminPath,
@@ -69,8 +69,7 @@ export default function VisitorTracking() {
   const admin = isAdminPath(usePathname());
   const choice = useSyncExternalStore(subscribeToChoice, readChoice, () => null);
 
-  // Layout effect: the recorder has to stop before it sees an /admin page.
-  useLayoutEffect(() => updateTracking(admin), [admin, choice]);
+  useEffect(updateTracking, [admin, choice]);
 
   useEffect(() => {
     document.addEventListener("click", onClick, true);

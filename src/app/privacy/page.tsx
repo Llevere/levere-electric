@@ -60,15 +60,14 @@ export default function PrivacyPage() {
           <li>the pages you open, how long you stay and how far you scroll</li>
           <li>what you click, including the booking and phone buttons</li>
           <li>text you highlight on a page, up to 100 characters</li>
-          <li>a replay of your visit, showing the page as you moved around it</li>
           <li>
             the site or ad that sent you here, your type of device and browser,
             and your approximate location, such as your city
           </li>
         </ul>
         <p>
-          We don&apos;t record what you type, and we don&apos;t send PostHog
-          your name, phone number or email address. A random ID saved in your
+          We don&apos;t record your screen or what you type, and we don&apos;t
+          send PostHog your name, phone number or email address. A random ID saved in your
           browser lets PostHog recognise a return visit.
         </p>
         <p>
@@ -86,9 +85,8 @@ export default function PrivacyPage() {
 
       <Section title="How long it is kept">
         <p>
-          PostHog keeps replays for up to 30 days, and the other records for
-          about one year. It may take a few more weeks to clear them out after
-          that.
+          PostHog keeps these records for about one year. It may take a few more
+          weeks to clear them out after that.
         </p>
       </Section>
 
@@ -109,7 +107,7 @@ export default function PrivacyPage() {
           ) : (
             " with the Privacy choices link at the bottom of every page"
           )}
-          . If you change to No thanks, recording stops right away. Your choice
+          . If you change to No thanks, it stops right away. Your choice
           is saved in your browser, so clearing your browser&apos;s data means
           we will ask again.
         </p>
@@ -135,7 +133,7 @@ export default function PrivacyPage() {
           <PolicyLink href="https://www.getjobber.com/privacy-policy/">
             Jobber&apos;s own privacy policy
           </PolicyLink>
-          , and our recording stops when that form opens.
+          , and we don&apos;t track what you do there.
         </p>
         <p>
           The link to the form includes a short label saying how you found us,

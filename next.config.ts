@@ -9,7 +9,7 @@ const isNonProdDeploy =
 // Everything the production pages actually load is same-origin: Next chunks,
 // self-hosted Geist, /_next/image, and Vercel Analytics at /_vercel/insights.
 // The cross-origin resources are the Blob host (lightbox / "open original") and
-// PostHog, whose recorder also needs a blob: worker.
+// PostHog.
 const contentSecurityPolicy = [
   "default-src 'self'",
   // Next.js hydration/RSC payloads are inline scripts; a nonce would force every
@@ -20,7 +20,6 @@ const contentSecurityPolicy = [
   `img-src 'self' data: blob: ${BLOB_HOST}`,
   "font-src 'self'",
   `connect-src 'self'${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""} https://*.posthog.com`,
-  "worker-src 'self' blob: data:",
   `frame-src ${isPreview ? "https://vercel.live" : "'none'"}`,
   "frame-ancestors 'none'",
   "form-action 'self' https://clienthub.getjobber.com",

@@ -37,9 +37,9 @@ export default function PrivacyBar() {
     >
       <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-3 px-6 py-3 md:flex-row md:items-center md:justify-between md:gap-8">
         <p className="text-sm text-brand-cream/85">
-          Can we record how you use this site, including pages, clicks and a
-          replay of your visit? It helps us improve it. We don&apos;t record
-          what you type.{" "}
+          Can we see how you use this site, including the pages you visit and
+          what you click? It helps us improve it. We don&apos;t record what you
+          type.{" "}
           <Link href="/privacy" className="link-gold">
             Privacy
           </Link>

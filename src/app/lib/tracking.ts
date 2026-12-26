@@ -67,7 +67,7 @@ const isAdminUrl = (value: unknown) =>
   typeof value === "string" &&
   isAdminPath(value.replace(/^https?:\/\/[^/]+/, "").split(/[?#]/)[0]);
 
-/** Last check before anything leaves the browser, recordings included. */
+/** Last check before anything leaves the browser. */
 function beforeSend(event: CaptureResult | null): CaptureResult | null {
   if (!event || !mayTrack() || isAdminUrl(event.properties.$current_url)) {
     return null;
@@ -98,17 +98,8 @@ function load() {
       before_send: beforeSend,
       capture_dead_clicks: true,
       mask_personal_data_properties: true, // ad click IDs
-      disable_session_recording: isAdminPath(location.pathname),
-      session_recording: {
-        maskAllInputs: true,
-        recordHeaders: false,
-        recordBody: false,
-        // Also runs on the page address, which can hold ad click IDs.
-        maskCapturedNetworkRequestFn: (request) => {
-          request.name = request.name?.split("?")[0];
-          return request;
-        },
-      },
+      // No visit replays, even if they are turned on in PostHog's settings.
+      disable_session_recording: true,
       // Unused features that would add requests or show things on the page.
       advanced_disable_feature_flags: true,
       capture_heatmaps: false,
@@ -133,10 +124,8 @@ function applyChoice() {
 }
 
 /** Call when the choice changes, or on entering or leaving /admin. */
-export function updateTracking(admin: boolean) {
+export function updateTracking() {
   if (posthog) {
-    if (admin) posthog.stopSessionRecording();
-    else posthog.startSessionRecording();
     applyChoice();
     return;
   }
